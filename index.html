@@ -169,6 +169,8 @@
     .refl-grid{grid-template-columns:repeat(2,1fr);margin-top:14px}.refl{padding:16px}.refl h5{margin:12px 0 4px;font-size:8px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.refl p{margin:0;font-size:10px;line-height:1.6;white-space:pre-wrap}.refl.missing{background:#FFFCF2;border-color:#F5D789}
     .role-pill{display:inline-flex;padding:4px 8px;border-radius:999px;font-size:8px;font-weight:900;background:var(--soft);color:var(--royal)}.role-pill.master{background:var(--deep);color:#fff}.role-pill.inativo{background:#F2F2F2;color:#7A7A7A}
     .list-editor{grid-template-columns:repeat(3,1fr)}
+    .link-banner{margin-top:16px;padding:12px 16px;border-radius:14px;background:var(--soft);color:var(--deep);font-size:10px;font-weight:700;line-height:1.5}.link-banner .link-btn{margin-left:6px}
+    td.warn strong{color:#A97600}td.risk strong{color:var(--red)}
     .impl-wrap{max-height:70vh;overflow:auto}.impl-table{min-width:max-content;border-collapse:separate;border-spacing:0}
     .impl-table th{white-space:nowrap;position:sticky;top:0;z-index:2;background:#F7F9FC}.impl-table tr.grp th{top:0;background:var(--deep);color:#fff;text-align:center;font-size:8px;letter-spacing:.1em}.impl-table tr.grp+tr th{top:28px}
     .impl-table td{white-space:nowrap;padding:6px 8px;font-size:10px}.impl-table .sticky{position:sticky;left:0;z-index:1;background:#fff;box-shadow:1px 0 0 var(--line)}.impl-table th.sticky{z-index:3;background:#F7F9FC}
@@ -311,6 +313,7 @@
           <article class="card op-card"><div class="op-icon">◷</div><input class="inline-input op-count" id="opScheduled" type="number" min="0"><div class="op-name">Agendadas</div><div class="op-note">Data de implantação confirmada com o cliente e a operação.</div></article>
           <article class="card op-card attention"><div class="op-icon">!</div><input class="inline-input op-count" id="opUnscheduled" type="number" min="0"><div class="op-name">Sem agendamento</div><div class="op-note">Casas que precisam de ação para avançar para uma data confirmada.</div></article>
         </div>
+        <div id="opLinked"></div>
         <div class="section-head"><div><h2>Casas sem agendamento</h2><p>Nome, executivo, motivo, próxima ação e status.</p></div><button class="primary-btn" id="addHouse">+ Adicionar casa</button></div>
         <div class="card table-card"><div class="table-wrap"><table><thead><tr><th>Casa</th><th>Executivo</th><th>Motivo de não agendamento</th><th>Próxima ação</th><th>Status</th><th></th></tr></thead><tbody id="unscheduledRows"></tbody></table></div></div>
         <div class="section-head"><div><h2>Curadoria TPV pós-implantação</h2><p>Registre o resultado esperado, o motivo e a próxima ação.</p></div><button class="primary-btn" id="addCuration">+ Adicionar casa</button></div>
@@ -321,7 +324,7 @@
 
       <section class="view" id="actions"><div class="section-head" style="margin-top:0"><div><h2>Gaps e plano de ação</h2><p>Edite, inclua ou remova itens. Salve uma única vez ao finalizar.</p></div><button class="primary-btn" id="saveActions">Salvar gaps e plano</button></div><div class="grid action-grid" id="actionGrid"></div></section>
 
-      <section class="view" id="backlog"><div class="section-head" style="margin-top:0"><div><h2 id="backlogTitle">Backlog do próximo mês</h2><p>Calculado a partir das negociações: casas em aberto com previsão de fechamento no mês seguinte ao selecionado.</p></div><span class="badge" id="backlogBadge">—</span></div><div class="grid kpi-grid" id="backlogKpis" style="margin-top:0"></div><div class="card table-card" style="margin-top:16px"><div class="table-wrap"><table><thead><tr><th>Casa</th><th>Executivo</th><th>Segmento</th><th>Etapa</th><th>Temperatura</th><th>MRR</th><th>One-Shot</th><th>Previsão</th><th>Próxima ação</th></tr></thead><tbody id="backlogRows"></tbody></table></div></div></section>
+      <section class="view" id="backlog"><div class="section-head" style="margin-top:0"><div><h2 id="backlogTitle">Backlog do próximo mês</h2><p>Implantações previstas (da Gestão de implantação) e negociações com fechamento previsto para o mês seguinte ao selecionado.</p></div><span class="badge" id="backlogBadge">—</span></div><div id="backlogImpl"></div><div class="grid kpi-grid" id="backlogKpis" style="margin-top:0"></div><div class="card table-card" style="margin-top:16px"><div class="table-wrap"><table><thead><tr><th>Casa</th><th>Executivo</th><th>Segmento</th><th>Etapa</th><th>Temperatura</th><th>MRR</th><th>One-Shot</th><th>Previsão</th><th>Próxima ação</th></tr></thead><tbody id="backlogRows"></tbody></table></div></div></section>
 
       <section class="view" id="history">
         <div class="section-head" style="margin-top:0"><div><h2>Histórico e comparativos</h2><p>Calculado a partir dos meses salvos no Firebase</p></div><span class="badge" id="historyBadge">Base histórica</span></div>
@@ -1462,7 +1465,7 @@
   S.impl=null;S.implDirty=false;S.implExec='';
   const lastDay=m=>{const [y,mm]=m.split('-').map(Number);return m+'-'+pad(new Date(y,mm,0).getDate())};
   function implDefault(){const t=todayISO(),end=lastDay(firebaseMonth);return{id:firebaseMonth,month:firebaseMonth,start:firebaseMonth+'-01',end,update:monthOf(t)===firebaseMonth?t:end,rows:[]}}
-  async function loadImpl(){const month=firebaseMonth,db=await waitFor('_db');const d=db?await db.get('sq3_implantacao',month):null;if(month!==firebaseMonth)return;S.impl=d&&!d.__error&&Array.isArray(d.rows)?Object.assign(implDefault(),d):implDefault();S.implDirty=false;renderImpl()}
+  async function loadImpl(){const month=firebaseMonth,db=await waitFor('_db');const d=db?await db.get('sq3_implantacao',month):null;if(month!==firebaseMonth)return;S.impl=d&&!d.__error&&Array.isArray(d.rows)?Object.assign(implDefault(),d):implDefault();S.implDirty=false;renderImpl();loadImplAdj()}
   function implDays(){const I=S.impl;return{dias:daysBetween(I.start,I.update),per:daysBetween(I.start,I.end)}}
   function implCalc(r){const{dias,per}=implDays(),n=k=>Number(r[k])||0,div=(a,b)=>b?a/b:null,run=v=>dias>0?v/dias*per:null;
     const mrrPrev=run(n('mrrReal')),tpvPrev=run(n('tpvReal'));
@@ -1506,7 +1509,7 @@
     const risk=I.rows.filter(r=>{const c=implCalc(r);return c.mrrPrevPct!=null&&c.mrrPrevPct<.7&&(!S.implExec||r.exec===S.implExec)});
     $('implKpis').innerHTML=[['Casas no mês',String(rows.length),risk.length?risk.length+' com previsão de MRR abaixo de 70%':'nenhuma casa em risco'],['MRR projetado · real',imoney(tot.proj)+' · '+imoney(tot.real),'previsto até o fim: '+imoney(tot.prev)+' ('+ipct(tot.pPrev)+' da meta)'],['One-Shot realizado',imoney(tot.os),ipct(tot.pOs)+' da meta de '+imoney(tot.metaO)],['Total real',imoney(tot.tReal),ipct(tot.ptReal)+' da meta · previsto '+ipct(tot.ptPrev)]].map(([l,v,s])=>'<article class="card kpi"><div class="kpi-head"><div class="kpi-label">'+l+'</div></div><div class="kpi-value" style="font-size:22px">'+v+'</div><div class="kpi-sub">'+esc(s)+'</div></article>').join('')}
   function implNewRow(o){return Object.assign({id:uid(),signDate:'',prevCom:'',prevCs:'',implDate:'',tipo:'',exec:'',login:'',house:'',status:'Aguardando implantação',note:'',tpv:'',tpvReal:'',mrrProj:'',mrrReal:'',totem:'',osProj:'',osReal:''},o||{})}
-  function implTouch(){S.implDirty=true;renderImpl()}
+  function implTouch(){S.implDirty=true;renderImpl();renderLinked()}
   function implImport(){const have=new Set(S.impl.rows.map(r=>r.dealId).filter(Boolean)),prev=previousMonthKey(firebaseMonth);
     const cand=S.deals.filter(d=>d.stage==='ganho'&&!have.has(d.id)&&[prev,firebaseMonth].includes(monthOf(d.signedDate)));
     if(!cand.length){notify('Nenhuma casa assinada nova em '+monthName(prev)+' ou '+monthName(firebaseMonth));return}
@@ -1523,8 +1526,37 @@
     $('implImport').addEventListener('click',implImport);$('implSave').addEventListener('click',implSaveDoc);$('implPush').addEventListener('click',implPush);
     window.addEventListener('beforeunload',e=>{if(S.implDirty){e.preventDefault();e.returnValue=''}})}
 
+  /* ---------- Integração: Gestão de implantação → Implantações & TPV e Backlog ---------- */
+  S.implAdj={};
+  async function loadImplAdj(){const db=await waitFor('_db');if(!db)return;const month=firebaseMonth,ks=[previousMonthKey(month),nextMonthKey(month)];const docs=await Promise.all(ks.map(k=>db.get('sq3_implantacao',k)));if(month!==firebaseMonth)return;S.implAdj={};ks.forEach((k,i)=>{const d=docs[i];if(d&&!d.__error&&Array.isArray(d.rows))S.implAdj[k]=d});renderLinked()}
+  const expDate=r=>r.implDate||r.prevCs||r.prevCom||'';
+  const isImplanted=r=>(r.implDate&&r.implDate<=todayISO())||['Implantada','Em apuração','Apurada'].includes(r.status);
+  function implAllRows(){const map=new Map();Object.values(S.implAdj).forEach(d=>d.rows.forEach(r=>map.set(r.id,Object.assign({_doc:d.month},r))));if(S.impl)S.impl.rows.forEach(r=>map.set(r.id,Object.assign({_doc:firebaseMonth},r)));return [...map.values()].filter(r=>r.status!=='Churn / cancelada'&&(r.house||r.exec))}
+  function linkedSets(){const M=firebaseMonth,N=nextMonthKey(M),all=implAllRows();
+    const inMonth=all.filter(r=>monthOf(expDate(r))===M),next=all.filter(r=>monthOf(expDate(r))===N),noDate=all.filter(r=>!expDate(r)&&r._doc===M&&!isImplanted(r));
+    return{all,inMonth,next,noDate,implanted:inMonth.filter(isImplanted),scheduled:inMonth.filter(r=>!isImplanted(r))}}
+  function renderLinked(){if(!S.me)return;try{renderOpLinked();renderBacklogImpl()}catch(e){console.error(e)}}
+  function renderOpLinked(){const box=$('opLinked');if(!box||!S.impl)return;const L=linkedSets(),has=L.inMonth.length||L.noDate.length,G=isGestor();
+    const counts=[['opImplanted',L.implanted.length],['opScheduled',L.scheduled.length],['opUnscheduled',L.noDate.length]];
+    counts.forEach(([id,v])=>{const el=$(id);if(!el)return;if(has){el.value=v;el.readOnly=true;el.title='Calculado da Gestão de implantação';if(typeof operationData==='object'){const k={opImplanted:'implanted',opScheduled:'scheduled',opUnscheduled:'unscheduled'}[id];operationData[k]=v}}else{el.readOnly=!G;el.title=''}});
+    const c=r=>implCalc(r),row=(r,extra)=>'<tr><td><strong>'+esc(r.house||'—')+'</strong><br><small>'+esc(r.tipo||'')+'</small></td><td>'+esc(r.exec||'—')+'</td><td>'+fmtDateLong(expDate(r))+'<br><small>'+(r.implDate?'implantação':r.prevCs?'previsão CS':'previsão Comercial')+'</small></td><td>'+esc(r.status||'—')+'</td>'+extra+'</tr>';
+    const stCls=v=>v==null?'':v>=1?'':v>=.7?'warn':'risk';
+    box.innerHTML='<div class="link-banner">Integrado à <b>Gestão de implantação</b>: casas com data de implantação (ou previsão) em '+esc(monthName(firebaseMonth))+' aparecem aqui; as do mês seguinte vão para o Backlog. '+(G?'<button class="link-btn" data-goto="implantacao">Editar na Gestão de implantação →</button>':'')+'</div>'
+      +(has?'':'<div class="card empty-state" style="margin-top:12px"><strong>Nenhuma casa com implantação prevista para '+esc(monthName(firebaseMonth))+'</strong>Preencha a data de implantação ou as previsões na Gestão de implantação. Os contadores abaixo seguem manuais até lá.</div>')
+      +(L.inMonth.length?'<div class="section-head"><div><h2>Implantações do mês</h2><p>'+L.implanted.length+' implantada(s) · '+L.scheduled.length+' agendada(s)</p></div></div><div class="card table-card"><div class="table-wrap"><table><thead><tr><th>Casa</th><th>Executivo</th><th>Data</th><th>Status</th><th>Situação</th><th>TPV prometido</th><th>MRR projetado</th></tr></thead><tbody>'
+        +L.inMonth.sort((a,b)=>expDate(a).localeCompare(expDate(b))).map(r=>row(r,'<td>'+(isImplanted(r)?'<span class="status">Implantada</span>':(expDate(r)<todayISO()?'<span class="status risk">Atrasada</span>':'<span class="status warn">Agendada</span>'))+'</td><td>'+imoney(Number(r.tpv)||0)+'</td><td>'+imoney(Number(r.mrrProj)||0)+'</td>')).join('')+'</tbody></table></div></div>':'')
+      +(L.noDate.length?'<div class="section-head"><div><h2>Sem data de implantação</h2><p>Casas da Gestão de implantação deste mês ainda sem data nem previsão</p></div></div><div class="card table-card"><div class="table-wrap"><table><thead><tr><th>Casa</th><th>Executivo</th><th>Data</th><th>Status</th><th>Observação</th></tr></thead><tbody>'+L.noDate.map(r=>row(r,'<td>'+esc(r.note||'—')+'</td>')).join('')+'</tbody></table></div></div>':'')
+      +(L.implanted.length?'<div class="section-head"><div><h2>Curadoria TPV pós-implantação</h2><p>Casas implantadas no mês com TPV realizado e previsto contra o prometido</p></div></div><div class="card table-card"><div class="table-wrap"><table><thead><tr><th>Casa</th><th>Executivo</th><th>Data</th><th>Status</th><th>TPV prometido</th><th>TPV realizado</th><th>% real</th><th>% previsto</th><th>Observação</th></tr></thead><tbody>'
+        +L.implanted.map(r=>{const k=c(r);return row(r,'<td>'+imoney(Number(r.tpv)||0)+'</td><td>'+imoney(Number(r.tpvReal)||0)+'</td><td class="'+stCls(k.tpvPct)+'"><strong>'+ipct(k.tpvPct)+'</strong></td><td class="'+stCls(k.tpvPrevPct)+'"><strong>'+ipct(k.tpvPrevPct)+'</strong></td><td>'+esc(r.note||'—')+'</td>')}).join('')+'</tbody></table></div></div>':'')
+      +'<div class="section-head"><div><h2 style="font-size:13px">Registros manuais</h2><p>Pendências adicionais lançadas direto nesta aba (opcional)</p></div></div>'}
+  function renderBacklogImpl(){const box=$('backlogImpl');if(!box||!S.impl)return;const L=linkedSets(),N=nextMonthKey(firebaseMonth),rows=L.next.sort((a,b)=>expDate(a).localeCompare(expDate(b)));const sum=k=>rows.reduce((s,r)=>s+(Number(r[k])||0),0);
+    box.innerHTML='<div class="section-head" style="margin-top:0"><div><h2>Implantações previstas para '+esc(monthName(N))+'</h2><p>Da Gestão de implantação: casas com data de implantação ou previsão no mês seguinte.</p></div><span class="badge">'+rows.length+' casa(s) · '+imoney(sum('mrrProj'))+' MRR · '+imoney(sum('osProj'))+' OS</span></div>'
+      +'<div class="card table-card" style="margin-bottom:22px"><div class="table-wrap"><table><thead><tr><th>Casa</th><th>Executivo</th><th>Data prevista</th><th>Origem da data</th><th>Status</th><th>TPV prometido</th><th>MRR projetado</th><th>One-Shot projetado</th></tr></thead><tbody>'
+      +(rows.length?rows.map(r=>'<tr><td><strong>'+esc(r.house||'—')+'</strong></td><td>'+esc(r.exec||'—')+'</td><td>'+fmtDateLong(expDate(r))+'</td><td>'+(r.implDate?'Data de implantação':r.prevCs?'Previsão CS':'Previsão Comercial')+'</td><td>'+esc(r.status||'—')+'</td><td>'+imoney(Number(r.tpv)||0)+'</td><td>'+imoney(Number(r.mrrProj)||0)+'</td><td>'+imoney(Number(r.osProj)||0)+'</td></tr>').join(''):'<tr><td colspan="8" class="operation-empty"><strong>Nenhuma implantação prevista para '+esc(monthName(N))+'</strong>Preencha as previsões de implantação na Gestão de implantação.</td></tr>')+'</tbody></table></div></div>'
+      +'<div class="section-head"><div><h2>Negociações com fechamento previsto para '+esc(monthName(N))+'</h2><p>Casas ainda em negociação, pela previsão de fechamento</p></div></div>'}
+
   /* ---------- Orquestração ---------- */
-  function renderAll(){if(!S.me)return;[renderImpl,renderOrg,renderCommission,renderCoord,renderCommPolicy,renderResults,renderRoutine,renderDeals,renderReview,renderTeam,renderDecisions,renderAdmin,renderBacklog,renderPipelineForecast,setBanner].forEach(fn=>{try{fn()}catch(e){console.error(e)}})}
+  function renderAll(){if(!S.me)return;[renderLinked,renderImpl,renderOrg,renderCommission,renderCoord,renderCommPolicy,renderResults,renderRoutine,renderDeals,renderReview,renderTeam,renderDecisions,renderAdmin,renderBacklog,renderPipelineForecast,setBanner].forEach(fn=>{try{fn()}catch(e){console.error(e)}})}
   function init(){buildRoutineFields();$('segList').innerHTML=L.segments.map(s=>'<option value="'+esc(s)+'">').join('');
     ['saveOperation','saveActions','addHouse','addCuration'].forEach(id=>$(id)&&$(id).classList.add('gestor-only'));document.querySelector('.nav-item[data-view="editor"]').classList.add('gestor-only');
     document.body.classList.add('locked');setLoginMode('login');
@@ -1537,7 +1569,7 @@
     $('lgResend').addEventListener('click',async()=>{try{await (await waitFor('_auth')).resendVerification();loginMsg('E-mail reenviado.','ok')}catch(e){loginMsg(authErr(e),'err')}});
     $('lgOut').addEventListener('click',async()=>(await waitFor('_auth')).logout());
     $('lgDemo').addEventListener('click',async e=>{const b=e.target.closest('[data-demo-login]');if(b)(await waitFor('_auth')).demo(b.dataset.demoLogin)});
-    document.addEventListener('click',async e=>{if(e.target.id==='logoutBtn'){(await waitFor('_auth')).logout();return}const ed=e.target.closest('[data-edit-deal]');if(ed)openDealModal(ed.dataset.editDeal);const rv=e.target.closest('[data-review-deal]');if(rv)openReviewModal(rv.dataset.reviewDeal);const c=e.target.closest('[data-close]');if(c)closeModal(c.dataset.close)});
+    document.addEventListener('click',async e=>{const gt=e.target.closest('[data-goto]');if(gt){showView(gt.dataset.goto);return}if(e.target.id==='logoutBtn'){(await waitFor('_auth')).logout();return}const ed=e.target.closest('[data-edit-deal]');if(ed)openDealModal(ed.dataset.editDeal);const rv=e.target.closest('[data-review-deal]');if(rv)openReviewModal(rv.dataset.reviewDeal);const c=e.target.closest('[data-close]');if(c)closeModal(c.dataset.close)});
     $('rtExec').addEventListener('change',()=>{fillRoutineForm();fillWeekly();renderRoutineStats()});$('rtDate').addEventListener('change',()=>{if(monthOf($('rtDate').value)!==firebaseMonth)notify('Para ver outro mês, troque o mês no topo');fillRoutineForm();fillWeekly();renderRoutineStats()});
     $('rtSave').addEventListener('click',saveRoutine);$('wkSave').addEventListener('click',saveWeekly);
     $('routine').addEventListener('click',e=>{const b=e.target.closest('[data-rt-day]');if(b){$('rtDate').value=b.dataset.rtDay;fillRoutineForm();fillWeekly();renderRoutineStats();window.scrollTo({top:0,behavior:'smooth'})}});
