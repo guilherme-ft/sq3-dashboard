@@ -1,0 +1,89 @@
+rules_version = '2';
+// SQ3 Command Center: acesso só com login.
+//  - guilherme.freitas@zig.fun = master (tudo, incluindo Equipe e acessos)
+//  - gestor  = vê e edita tudo, exceto acessos e listas
+//  - executivo = vê os dados do time e edita só o que é dele (resultados, rotina, semana, casas).
+//                 Metas (registro mensal sq3_kpi_mensal) só master e gestores alteram.
+// Quem é desligado fica com status "inativo" e perde o acesso na hora, mas os dados dele permanecem.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function myEmail()  { return request.auth.token.email.lower(); }
+    function authed()   { return request.auth != null && request.auth.token.email != null; }
+    function hasProfile(){ return exists(/databases/$(database)/documents/sq3_users/$(myEmail())); }
+    function profile()  { return get(/databases/$(database)/documents/sq3_users/$(myEmail())).data; }
+    // e-mail confirmado (Google ou link) OU conta criada pelo master com senha provisória
+    function signedIn() { return authed() && (request.auth.token.email_verified == true
+                            || (hasProfile() && profile().get('createdByMaster', false) == true)); }
+    // o master sempre precisa de e-mail confirmado (Google da Zig ou link de confirmação)
+    function isMaster() { return authed() && request.auth.token.email_verified == true
+                            && myEmail() == 'guilherme.freitas@zig.fun'; }
+    function isMember() { return isMaster() || (signedIn() && hasProfile() && profile().status == 'ativo'); }
+    function isGestor() { return isMaster() || (isMember() && profile().role in ['gestor', 'master']); }
+    // o registro precisa estar no e-mail E no nome de quem está logado
+    function ownsNew()  { return request.resource.data.execEmail == myEmail()
+                              && request.resource.data.exec == profile().name; }
+    function ownsOld()  { return resource.data.execEmail == myEmail(); }
+
+    // Cadastro da equipe: só o master altera. Cada um lê o próprio cadastro para entrar
+    // e só pode marcar que trocou a senha provisória (nenhum outro campo).
+    match /sq3_users/{email} {
+      allow read: if isMember() || (authed() && email == myEmail());
+      allow write: if isMaster();
+      allow update: if isMember() && email == myEmail()
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['mustChangePassword', 'passwordChangedAt'])
+                    && request.resource.data.mustChangePassword == false;
+    }
+
+    // Listas dos formulários (segmentos, canais, ganchos...)
+    match /sq3_config/{docId} {
+      allow read: if isMember();
+      allow write: if isMaster();
+    }
+
+    // Registro mensal com as METAS (e números lançados pela gestão): só master e gestores
+    match /sq3_kpi_mensal/{month} {
+      allow read: if isMember();
+      allow write: if isGestor();
+    }
+
+    // Negociações: executivo cria e edita as próprias; exclusão só pelo master (fica cópia na auditoria)
+    match /sq3_deals/{dealId} {
+      allow read: if isMember();
+      allow create: if isGestor() || (isMember() && ownsNew());
+      allow update: if isGestor() || (isMember() && ownsOld() && ownsNew());
+      allow delete: if isMaster();
+    }
+
+    // Resultados do mês de cada executivo (funil por semana, MRR, One-Shot, forecast). Não aceita campos de meta.
+    function onlyResultFields() { return request.resource.data.keys().hasOnly(
+      ['id','month','exec','execEmail','weeks','mrr','os','fMrr','fOs','updatedAt','by']); }
+    match /sq3_resultados/{entryId} {
+      allow read: if isMember();
+      allow create: if isGestor() || (isMember() && ownsNew() && onlyResultFields());
+      allow update: if isGestor() || (isMember() && ownsOld() && ownsNew() && onlyResultFields());
+      allow delete: if isMaster();
+    }
+
+    // Rotina diária e reflexão semanal
+    match /sq3_rotina/{entryId} {
+      allow read: if isMember();
+      allow create: if isGestor() || (isMember() && ownsNew());
+      allow update: if isGestor() || (isMember() && ownsOld() && ownsNew());
+      allow delete: if isMaster();
+    }
+    match /sq3_semana/{entryId} {
+      allow read: if isMember();
+      allow create: if isGestor() || (isMember() && ownsNew());
+      allow update: if isGestor() || (isMember() && ownsOld() && ownsNew());
+      allow delete: if isMaster();
+    }
+
+    // Histórico de alterações: qualquer membro registra, ninguém edita nem apaga, só gestores leem
+    match /sq3_audit/{entryId} {
+      allow read: if isGestor();
+      allow create: if isMember() && request.resource.data.byEmail == myEmail();
+      allow update, delete: if false;
+    }
+  }
+}
