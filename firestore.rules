@@ -24,7 +24,9 @@ service cloud.firestore {
     // o registro precisa estar no e-mail E no nome de quem está logado
     function ownsNew()  { return request.resource.data.execEmail == myEmail()
                               && request.resource.data.exec == profile().name; }
-    function ownsOld()  { return resource.data.execEmail == myEmail(); }
+    // registro existente é dele: pelo e-mail, ou criado pela gestão antes do login (sem e-mail) com o nome dele
+    function ownsOld()  { return resource.data.execEmail == myEmail()
+                              || (resource.data.get('execEmail', '') == '' && resource.data.exec == profile().name); }
 
     // Cadastro da equipe: só o master altera. Cada um lê o próprio cadastro para entrar
     // e só pode marcar que trocou a senha provisória (nenhum outro campo).
