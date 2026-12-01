@@ -531,7 +531,7 @@
     <div class="field"><label for="lgEmail">E-mail</label><input id="lgEmail" type="email" autocomplete="username" placeholder="nome@zig.fun"></div>
     <div class="field"><label for="lgPass">Senha</label><input id="lgPass" type="password" autocomplete="current-password"></div>
     <button class="primary-btn" id="lgSubmit">Entrar</button>
-    <div class="login-links"><button id="lgModeBtn">Primeiro acesso? Criar senha</button><button id="lgReset">Esqueci a senha</button></div>
+    <div class="login-links"><button id="lgModeBtn" style="display:none">Primeiro acesso? Criar senha</button><span style="font-size:10px;color:var(--muted)">Primeiro acesso: use a senha provisória que você recebeu.</span><button id="lgReset">Esqueci a senha</button></div>
   </div>
   <div id="lgNew" style="display:none">
     <div class="field"><label for="lgNew1">Nova senha</label><input id="lgNew1" type="password" autocomplete="new-password" placeholder="mínimo 8 caracteres"></div>
@@ -564,7 +564,7 @@
     appendLog:async(col,id,entry,patch)=>{try{await updateDoc(doc(firebaseDb,col,id),{...patch,log:arrayUnion(entry)});return true}catch(e){console.error(e);return false}}
   };
   window._auth={
-    onChange:cb=>onAuthStateChanged(auth,u=>cb(u?{email:(u.email||"").toLowerCase(),verified:u.emailVerified,provider:(u.providerData[0]||{}).providerId||""}:null)),
+    onChange:cb=>onAuthStateChanged(auth,u=>cb(u?{uid:u.uid,email:(u.email||"").toLowerCase(),verified:u.emailVerified,provider:(u.providerData[0]||{}).providerId||""}:null)),
     google:async()=>{const p=new GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});await signInWithPopup(auth,p)},
     login:(e,p)=>signInWithEmailAndPassword(auth,e,p),
     signup:async(e,p)=>{const c=await createUserWithEmailAndPassword(auth,e,p);await sendEmailVerification(c.user)},
@@ -709,7 +709,7 @@
 (function(){
   'use strict';
   /* ---------- Catálogos (as listas editáveis vêm de sq3_config/lists) ---------- */
-  const MASTER='guilherme.freitas@zig.fun';
+  const MASTER='guilherme.freitas@zig.fun',MASTER_UID='THvRFyXHgShDbsLqwVKYhzJnEX93';
   const STAGES=[
     {id:'agendada',name:'Reunião agendada',p:.10},
     {id:'realizada',name:'Reunião realizada',p:.20},
@@ -823,12 +823,12 @@
     loginMsg(msg||'');renderDemoUsers();if(state==='newpass')setTimeout(()=>$('lgNew1').focus(),50)}
   function loginMsg(t,cls){$('lgMsg').textContent=t;$('lgMsg').className='login-msg '+(cls||'')}
   function setLoginMode(mode){S.loginMode=mode;$('lgSubmit').textContent=mode==='signup'?'Criar senha e entrar':'Entrar';$('lgModeBtn').textContent=mode==='signup'?'Já tenho senha':'Primeiro acesso? Criar senha';$('lgPass').autocomplete=mode==='signup'?'new-password':'current-password';loginMsg(mode==='signup'?'Use o e-mail cadastrado pela coordenação e uma senha com pelo menos 8 caracteres.':'')}
-  const AUTH_ERR={'auth/invalid-credential':'E-mail ou senha incorretos.','auth/wrong-password':'E-mail ou senha incorretos.','auth/user-not-found':'E-mail sem senha cadastrada. Use “Primeiro acesso” ou “Entrar com Google”.','auth/email-already-in-use':'Este e-mail já tem acesso. Use “Já tenho senha” ou “Entrar com Google”.','auth/weak-password':'Senha fraca: use pelo menos 8 caracteres.','auth/invalid-email':'E-mail inválido.','auth/popup-closed-by-user':'Login cancelado.','auth/unauthorized-domain':'Este endereço não está autorizado no Firebase (Authentication › Settings › Authorized domains).','auth/too-many-requests':'Muitas tentativas. Aguarde alguns minutos.'};
+  const AUTH_ERR={'auth/account-exists-with-different-credential':'Este e-mail já tem login com senha. Entre com e-mail e senha.','auth/invalid-credential':'E-mail ou senha incorretos.','auth/wrong-password':'E-mail ou senha incorretos.','auth/user-not-found':'E-mail sem senha cadastrada. Use “Primeiro acesso” ou “Entrar com Google”.','auth/email-already-in-use':'Este e-mail já tem acesso. Use “Já tenho senha” ou “Entrar com Google”.','auth/weak-password':'Senha fraca: use pelo menos 8 caracteres.','auth/invalid-email':'E-mail inválido.','auth/popup-closed-by-user':'Login cancelado.','auth/unauthorized-domain':'Este endereço não está autorizado no Firebase (Authentication › Settings › Authorized domains).','auth/too-many-requests':'Muitas tentativas. Aguarde alguns minutos.'};
   const authErr=e=>AUTH_ERR[e&&e.code]||('Não foi possível entrar ('+((e&&e.code)||'erro')+').');
   function renderDemoUsers(){const box=$('lgDemo');if(!window.__demoUsers){box.style.display='none';return}box.style.display='';box.innerHTML='<div class="panel-sub" style="margin:0 0 4px">Demo: entre como</div>'+window.__demoUsers.map(u=>'<button data-demo-login="'+esc(u.email)+'">'+esc(u.name)+'<small>'+esc(u.label)+'</small></button>').join('')}
   async function onAuthUser(u){if(!u){showLogin('login');return}
     const db=await waitFor('_db');let prof=db?await db.get('sq3_users',u.email):null;if(prof&&prof.__error)prof=null;
-    if(!u.verified&&u.provider==='password'&&!(prof&&prof.createdByMaster&&u.email!==MASTER)){showLogin('verify',u.email);return}
+    const masterAccount=u.email===MASTER&&u.uid===MASTER_UID;if(!u.verified&&u.provider==='password'&&!masterAccount&&!(prof&&prof.createdByMaster&&u.email!==MASTER)){showLogin('verify',u.email);return}
     if(u.email===MASTER){if(!prof||prof.role!=='master'||prof.status!=='ativo'){prof=Object.assign({id:MASTER,email:MASTER,name:'Guilherme Freitas',since:todayISO()},prof||{},{role:'master',status:'ativo'});await dbSet('sq3_users',prof)}}
     if(!prof||prof.status!=='ativo'){showLogin('blocked',u.email);return}
     if(prof.mustChangePassword&&u.provider==='password'){S.pendingProf=prof;showLogin('newpass',u.email);return}
