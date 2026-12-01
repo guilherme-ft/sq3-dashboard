@@ -80,6 +80,11 @@ service cloud.firestore {
       allow delete: if isMaster();
     }
 
+    // Dados privados do master (ex.: configuração da comissão da coordenação)
+    match /sq3_private/{docId} {
+      allow read, write: if isMaster();
+    }
+
     // Histórico de alterações: qualquer membro registra, ninguém edita nem apaga, só gestores leem
     match /sq3_audit/{entryId} {
       allow read: if isGestor();
