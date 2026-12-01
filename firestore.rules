@@ -82,6 +82,12 @@ service cloud.firestore {
       allow delete: if isMaster();
     }
 
+    // Gestão de implantação (apuração mês a mês): time lê, gestão edita
+    match /sq3_implantacao/{month} {
+      allow read: if isMember();
+      allow write: if isGestor();
+    }
+
     // Dados privados do master (ex.: configuração da comissão da coordenação)
     match /sq3_private/{docId} {
       allow read, write: if isMaster();

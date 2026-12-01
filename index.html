@@ -169,6 +169,12 @@
     .refl-grid{grid-template-columns:repeat(2,1fr);margin-top:14px}.refl{padding:16px}.refl h5{margin:12px 0 4px;font-size:8px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.refl p{margin:0;font-size:10px;line-height:1.6;white-space:pre-wrap}.refl.missing{background:#FFFCF2;border-color:#F5D789}
     .role-pill{display:inline-flex;padding:4px 8px;border-radius:999px;font-size:8px;font-weight:900;background:var(--soft);color:var(--royal)}.role-pill.master{background:var(--deep);color:#fff}.role-pill.inativo{background:#F2F2F2;color:#7A7A7A}
     .list-editor{grid-template-columns:repeat(3,1fr)}
+    .impl-wrap{max-height:70vh;overflow:auto}.impl-table{min-width:max-content;border-collapse:separate;border-spacing:0}
+    .impl-table th{white-space:nowrap;position:sticky;top:0;z-index:2;background:#F7F9FC}.impl-table tr.grp th{top:0;background:var(--deep);color:#fff;text-align:center;font-size:8px;letter-spacing:.1em}.impl-table tr.grp+tr th{top:28px}
+    .impl-table td{white-space:nowrap;padding:6px 8px;font-size:10px}.impl-table .sticky{position:sticky;left:0;z-index:1;background:#fff;box-shadow:1px 0 0 var(--line)}.impl-table th.sticky{z-index:3;background:#F7F9FC}
+    .impl-in{height:30px;border:1px solid var(--line);border-radius:7px;padding:0 7px;font-size:10px;font-weight:700;font-family:inherit;min-width:110px;color:var(--ink);background:#fff}.impl-in.num{min-width:90px;text-align:right}.impl-in:focus{outline:none;border-color:var(--royal);box-shadow:0 0 0 2px rgba(0,80,195,.12)}
+    .impl-table td.calc{background:#F3F5F8;font-weight:900;text-align:right}.impl-table td.calc.ok{color:var(--green)}.impl-table td.calc.warn{color:#A97600}.impl-table td.calc.risk{color:var(--red)}
+    .impl-del{width:24px;height:24px;border-radius:7px;border:1px solid var(--line);background:#fff;color:var(--red);cursor:pointer;font-weight:900}
     .org-toolbar{align-items:flex-end}.org-zoom{display:flex;align-items:center;gap:6px}.org-zoom span{font-size:10px;font-weight:900;min-width:40px;text-align:center}
     .org-editbar{display:none;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;margin-bottom:12px;border-radius:14px;background:var(--soft);color:var(--deep);font-size:10px;font-weight:700}
     .org-canvas{overflow:auto;border-radius:22px;border:1px solid var(--line);background-color:#FBFCFE;background-image:radial-gradient(#D5DDE8 1px,transparent 1px);background-size:18px 18px;padding:26px;min-height:420px}
@@ -220,6 +226,7 @@
       <button class="nav-item" data-view="forecast"><span class="nav-icon">◇</span>3. Forecast</button>
       <button class="nav-item" data-view="operation"><span class="nav-icon">◎</span>4. Implantações & TPV</button>
       <button class="nav-item" data-view="actions"><span class="nav-icon">✓</span>5. Gaps & Plano de ação</button>
+      <button class="nav-item" data-view="implantacao"><span class="nav-icon">▥</span>Gestão de implantação</button>
       <button class="nav-item" data-view="backlog"><span class="nav-icon">▤</span>6. Backlog próximo mês</button>
       <button class="nav-item" data-view="history"><span class="nav-icon">↺</span>Histórico</button>
     </nav>
@@ -328,6 +335,24 @@
         <div class="section-head" style="margin-top:0"><div><h2>Meus resultados do mês</h2><p>Você lança e corrige os seus números. As metas são definidas pela coordenação e ficam travadas.</p></div><button class="primary-btn" id="rsSave">Salvar meus resultados</button></div>
         <div class="card filter-bar"><div class="field"><label for="rsExec">Executivo</label><select id="rsExec"></select></div><div class="field"><label>Mês</label><div style="height:38px;display:flex;align-items:center;font-size:12px;font-weight:900" id="rsMonth">—</div></div><div class="hint" style="font-size:10px;align-self:center">Para lançar outro mês, troque o mês no topo da página.</div></div>
         <div id="rsBody"></div>
+      </section>
+      <section class="view" id="implantacao">
+        <div class="data-banner" data-banner></div>
+        <div class="section-head" style="margin-top:0"><div><h2>Gestão de implantação · <span id="implMonth"></span></h2><p>Apuração das casas do mês: TPV, MRR e One-Shot projetados contra o realizado, com previsão pelo ritmo até o fim do período. Troque o mês no topo.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="icon-btn" id="implImport">Importar casas assinadas</button><button class="icon-btn" id="implAdd">+ Casa</button><button class="primary-btn" id="implSave">Salvar alterações</button></div></div>
+        <div class="card filter-bar">
+          <div class="field"><label for="impl_start">Início da apuração</label><input id="impl_start" type="date"></div>
+          <div class="field"><label for="impl_end">Data fim</label><input id="impl_end" type="date"></div>
+          <div class="field"><label for="impl_update">Data de atualização</label><input id="impl_update" type="date"></div>
+          <div class="field" style="min-width:120px"><label>Dias reais / período</label><div style="height:38px;display:flex;align-items:center;font-size:13px;font-weight:900"><span id="implDias">—</span>&nbsp;/&nbsp;<span id="implPer">—</span></div></div>
+          <div class="field"><label for="implExec">Executivo</label><select id="implExec"></select></div>
+        </div>
+        <div class="hint" id="implMeta" style="font-size:10px;margin:0 0 10px"></div>
+        <div class="grid kpi-grid" id="implKpis" style="margin-top:0"></div>
+        <div class="section-head"><div><h2>Controle de implantação</h2><p>Campos brancos são editáveis; colunas cinzas são calculadas. Previsão = realizado ÷ dias reais × dias do período. Verde ≥ 100% · amarelo ≥ 70% · vermelho abaixo de 70%.</p></div></div>
+        <div class="card table-card"><div class="table-wrap impl-wrap" id="implTable"></div></div>
+        <div class="section-head"><div><h2>Controle de meta</h2><p>Soma das casas por executivo contra a meta do mês (MRR real inclui outras recorrências).</p></div><button class="primary-btn" id="implPush">Lançar realizado em “Meus resultados”</button></div>
+        <div class="card table-card"><div class="table-wrap impl-wrap" id="implControl"></div></div>
+        <datalist id="implTipos"><option value="Taxa Incentivada"><option value="Incentivada (fora da campanha)"><option value="Padrão"></datalist>
       </section>
       <section class="view" id="org">
         <div class="data-banner" data-banner></div>
@@ -652,7 +677,7 @@
   };
 </script>
 <script>
-  const labels={overview:'Resumo executivo',funnel:'1. Funil comercial',revenue:'2. Receita',forecast:'3. Forecast',operation:'4. Implantações & TPV',actions:'5. Gaps & Plano de ação',backlog:'6. Backlog do próximo mês',history:'Histórico',editor:'Editor de dados',org:'Com quem eu resolvo?',results:'Meus resultados',commission:'Minha comissão',coordcomm:'Comissão da coordenação',routine:'Minha rotina e semana',decisions:'Resumo semanal e decisões',admin:'Equipe e acessos',deals:'Minhas negociações',review:'Pipeline review',team:'Equipe · o que está funcionando'};
+  const labels={overview:'Resumo executivo',funnel:'1. Funil comercial',revenue:'2. Receita',forecast:'3. Forecast',operation:'4. Implantações & TPV',actions:'5. Gaps & Plano de ação',backlog:'6. Backlog do próximo mês',history:'Histórico',editor:'Editor de dados',implantacao:'Gestão de implantação',org:'Com quem eu resolvo?',results:'Meus resultados',commission:'Minha comissão',coordcomm:'Comissão da coordenação',routine:'Minha rotina e semana',decisions:'Resumo semanal e decisões',admin:'Equipe e acessos',deals:'Minhas negociações',review:'Pipeline review',team:'Equipe · o que está funcionando'};
   const levelGoals={1:{mrr:3000,os:4000},2:{mrr:5000,os:8000},3:{mrr:8500,os:12500},4:{mrr:10000,os:15000},5:{mrr:15000,os:20000}};
   const wk=(ag,re,pr,fo,co)=>({ag,re,pr,fo,co});
   const executives=[
@@ -884,7 +909,7 @@
   async function loadAll(){const db=await waitFor('_db');const cfg=db?await db.get('sq3_config','lists'):null;if(cfg&&!cfg.__error)Object.keys(DEFAULT_LISTS).forEach(k=>{if(Array.isArray(cfg[k])&&cfg[k].length)L[k]=cfg[k]});
     const since=addDays(mondayOf(todayISO()),-7*20);
     await Promise.all([loadCol('sq3_users','users'),loadCol('sq3_deals','deals',null,null,null,normalizeDeal),loadCol('sq3_rotina','routine',[['month','in',routineMonths()]]),loadCol('sq3_semana','weekly',[['weekStart','>=',since]]),isMaster()?loadCol('sq3_audit','audit',null,['at','desc'],200):Promise.resolve()]);
-    syncPending();loadCommission();loadOrg();renderAll()}
+    syncPending();loadCommission();loadOrg();loadImpl();renderAll()}
   async function reloadRoutine(){await loadCol('sq3_rotina','routine',[['month','in',routineMonths()]]);renderAll()}
   async function appendLog(deal,entry,patch){const now=new Date().toISOString();Object.assign(deal,patch||{},{updatedAt:now});deal.log=[...(deal.log||[]),entry];upsertDealLocal(deal);
     const db=await waitFor('_db');let ok=db?await db.appendLog('sq3_deals',deal.id,entry,Object.assign({},patch||{},{updatedAt:now})):false;if(!ok)ok=await dbSet('sq3_deals',deal);else clearPending('sq3_deals',deal.id);setBanner();return ok}
@@ -1430,8 +1455,76 @@
     $('orgCanvas').addEventListener('click',async e=>{const b=e.target.closest('[data-org-act]');if(b){orgAction(b.dataset.orgAct,b.dataset.id);return}const c=e.target.closest('[data-copy]');if(c){try{await navigator.clipboard.writeText(c.dataset.copy);notify('Copiado: '+c.dataset.copy)}catch(_){notify(c.dataset.copy)}}});
     window.addEventListener('beforeunload',e=>{if(S.orgDirty){e.preventDefault();e.returnValue=''}})}
 
+  /* ---------- Gestão de implantação (apuração mês a mês, base da planilha "Gestão de implantação") ---------- */
+  const IMPL_STATUS=['Aguardando implantação','Implantada','Em apuração','Apurada','Churn / cancelada'];
+  const IMPL_TIPOS=['Taxa Incentivada','Incentivada (fora da campanha)','Padrão'];
+  const IMPL_NUM=['tpv','tpvReal','mrrProj','mrrReal','totem','osProj','osReal'];
+  S.impl=null;S.implDirty=false;S.implExec='';
+  const lastDay=m=>{const [y,mm]=m.split('-').map(Number);return m+'-'+pad(new Date(y,mm,0).getDate())};
+  function implDefault(){const t=todayISO(),end=lastDay(firebaseMonth);return{id:firebaseMonth,month:firebaseMonth,start:firebaseMonth+'-01',end,update:monthOf(t)===firebaseMonth?t:end,rows:[]}}
+  async function loadImpl(){const month=firebaseMonth,db=await waitFor('_db');const d=db?await db.get('sq3_implantacao',month):null;if(month!==firebaseMonth)return;S.impl=d&&!d.__error&&Array.isArray(d.rows)?Object.assign(implDefault(),d):implDefault();S.implDirty=false;renderImpl()}
+  function implDays(){const I=S.impl;return{dias:daysBetween(I.start,I.update),per:daysBetween(I.start,I.end)}}
+  function implCalc(r){const{dias,per}=implDays(),n=k=>Number(r[k])||0,div=(a,b)=>b?a/b:null,run=v=>dias>0?v/dias*per:null;
+    const mrrPrev=run(n('mrrReal')),tpvPrev=run(n('tpvReal'));
+    const c={tpvPct:div(n('tpvReal'),n('tpv')),tpvPrev,tpvPrevPct:tpvPrev==null?null:div(tpvPrev,n('tpv')),mrrPrev,mrrPct:div(n('mrrReal')+n('totem'),n('mrrProj')),mrrPrevPct:mrrPrev==null?null:div(mrrPrev+n('totem'),n('mrrProj')),osPct:div(n('osReal'),n('osProj')),totProj:n('mrrProj')+n('osProj'),totReal:n('mrrReal')+n('osReal')+n('totem'),totPrev:(mrrPrev||0)+n('totem')+n('osReal')};
+    c.totPct=div(c.totReal,c.totProj);c.totPrevPct=div(c.totPrev,c.totProj);return c}
+  const ipct=v=>v==null||!isFinite(v)?'—':(Math.round(v*1000)/10).toLocaleString('pt-BR')+'%';
+  const imoney=v=>v==null||!isFinite(v)?'—':'R$ '+Math.round(v).toLocaleString('pt-BR');
+  const pctCls=v=>v==null?'':v>=1?'ok':v>=.7?'warn':'risk';
+  function implExecRows(){const I=S.impl,names=[...new Set([...executives.map(e=>e.name),...I.rows.map(r=>r.exec).filter(Boolean)])];
+    return names.map(n=>{const rows=I.rows.filter(r=>r.exec===n),sum=f=>rows.reduce((s,r)=>s+f(r),0),N=(r,k)=>Number(r[k])||0,e=executives.find(x=>x.name===n)||{};
+      const proj=sum(r=>N(r,'mrrProj')),real=sum(r=>N(r,'totem')+N(r,'mrrReal')),prev=sum(r=>N(r,'totem')+(implCalc(r).mrrPrev||0)),os=sum(r=>N(r,'osReal'));
+      const metaM=Number(e.mrrGoal)||0,metaO=Number(e.osGoal)||0,d=(a,b)=>b?a/b:null;
+      return{n,houses:rows.length,metaM,proj,real,prev,pProj:d(proj,metaM),pReal:d(real,metaM),pPrev:d(prev,metaM),metaO,os,pOs:d(os,metaO),metaT:metaM+metaO,tProj:proj+os,tReal:real+os,tPrev:os+prev,ptProj:d(proj+os,metaM+metaO),ptReal:d(real+os,metaM+metaO),ptPrev:d(os+prev,metaM+metaO)}}).filter(x=>x.houses||x.metaM||x.metaO)}
+  const icell=(r,k,type,list,ro)=>{const v=r[k]??'';if(ro)return '<td>'+(type==='num'?imoney(Number(v)||0):esc(v?(type==='date'?fmtDate(v):v):'—'))+'</td>';
+    if(type==='select')return '<td><select class="impl-in" data-impl="'+esc(r.id)+'|'+k+'">'+opts(withCurrent(list,v),v,'—')+'</select></td>';
+    return '<td><input class="impl-in'+(type==='num'?' num':'')+'" data-impl="'+esc(r.id)+'|'+k+'" type="'+(type==='num'?'number':type==='date'?'date':'text')+'"'+(type==='text'&&list?' list="'+list+'"':'')+' value="'+esc(v)+'"></td>'};
+  function renderImpl(){if(!S.me||!$('implTable')||!S.impl)return;const I=S.impl,G=isGestor(),{dias,per}=implDays();
+    $('implMonth').textContent=monthName(firebaseMonth);['start','end','update'].forEach(k=>{$('impl_'+k).value=I[k]||'';$('impl_'+k).disabled=!G});$('implDias').textContent=dias==null?'—':dias;$('implPer').textContent=per==null?'—':per;
+    ['implAdd','implImport','implSave','implPush'].forEach(id=>$(id).style.display=G?'':'none');$('implSave').disabled=!S.implDirty;$('implSave').textContent=S.implDirty?'Salvar alterações':'Tudo salvo';
+    $('implMeta').textContent=I.updatedAt?'Salvo em '+fmtDateTime(I.updatedAt)+(I.by?' por '+I.by:''):'Mês ainda sem apuração salva.';
+    const names=[...new Set([...executives.map(e=>e.name),...I.rows.map(r=>r.exec).filter(Boolean)])];if(!G)S.implExec=myName();$('implExec').innerHTML=opts(G?names:[myName()],S.implExec,G?'Todos os executivos':null);$('implExec').disabled=!G;
+    const rows=I.rows.filter(r=>!S.implExec||r.exec===S.implExec);const execList=withCurrent(activeExecNames(),'');
+    $('implTable').innerHTML='<table class="impl-table"><thead><tr class="grp"><th colspan="'+(G?11:10)+'">Controle de implantação · informações</th><th colspan="5">TPV</th><th colspan="6">MRR</th><th colspan="3">One-Shot</th><th colspan="5">Total</th></tr><tr>'
+      +(G?'<th></th>':'')+'<th class="sticky">Nome da casa</th><th>Executivo</th><th>Data de assinatura</th><th>Prev. implantação Comercial</th><th>Prev. implantação CS</th><th>Data de implantação</th><th>Tipo / campanha</th><th>Login casa</th><th>Status</th><th>Observação</th>'
+      +'<th>TPV prometido</th><th>TPV realizado</th><th>% ating.</th><th>TPV previsão</th><th>% previsão</th>'
+      +'<th>MRR projetado</th><th>MRR realizado</th><th>MRR previsão</th><th>Outras recorr. (Totem)</th><th>% real</th><th>% previsão</th>'
+      +'<th>Projetado</th><th>Realizado</th><th>% ating.</th>'
+      +'<th>Projetado</th><th>Real</th><th>Previsão</th><th>% real</th><th>% previsão</th></tr></thead><tbody>'
+      +(rows.length?rows.map(r=>{const c=implCalc(r),ro=!G;return '<tr>'+(G?'<td><button class="impl-del" data-impl-del="'+esc(r.id)+'" title="Remover linha">×</button></td>':'')
+        +icell(r,'house','text',null,ro).replace('<td>','<td class="sticky">')+(G?'<td><select class="impl-in" data-impl="'+esc(r.id)+'|exec">'+opts(withCurrent(execList,r.exec||''),r.exec||'','—')+'</select></td>':'<td>'+esc(r.exec||'—')+'</td>')
+        +icell(r,'signDate','date',null,ro)+icell(r,'prevCom','date',null,ro)+icell(r,'prevCs','date',null,ro)+icell(r,'implDate','date',null,ro)+icell(r,'tipo','text','implTipos',ro)+icell(r,'login','text',null,ro)+icell(r,'status','select',IMPL_STATUS,ro)+icell(r,'note','text',null,ro)
+        +icell(r,'tpv','num',null,ro)+icell(r,'tpvReal','num',null,ro)+'<td class="calc '+pctCls(c.tpvPct)+'">'+ipct(c.tpvPct)+'</td><td class="calc">'+imoney(c.tpvPrev)+'</td><td class="calc '+pctCls(c.tpvPrevPct)+'">'+ipct(c.tpvPrevPct)+'</td>'
+        +icell(r,'mrrProj','num',null,ro)+icell(r,'mrrReal','num',null,ro)+'<td class="calc">'+imoney(c.mrrPrev)+'</td>'+icell(r,'totem','num',null,ro)+'<td class="calc '+pctCls(c.mrrPct)+'">'+ipct(c.mrrPct)+'</td><td class="calc '+pctCls(c.mrrPrevPct)+'">'+ipct(c.mrrPrevPct)+'</td>'
+        +icell(r,'osProj','num',null,ro)+icell(r,'osReal','num',null,ro)+'<td class="calc '+pctCls(c.osPct)+'">'+ipct(c.osPct)+'</td>'
+        +'<td class="calc">'+imoney(c.totProj)+'</td><td class="calc">'+imoney(c.totReal)+'</td><td class="calc">'+imoney(c.totPrev)+'</td><td class="calc '+pctCls(c.totPct)+'">'+ipct(c.totPct)+'</td><td class="calc '+pctCls(c.totPrevPct)+'">'+ipct(c.totPrevPct)+'</td></tr>'}).join('')
+        :'<tr><td colspan="30" class="operation-empty"><strong>Nenhuma casa em apuração neste mês</strong>'+(G?'Use “Importar casas assinadas” ou “+ Casa”.':'A coordenação lança as casas em apuração.')+'</td></tr>')+'</tbody></table>';
+    const ex=implExecRows().filter(x=>!S.implExec||x.n===S.implExec),T=k=>ex.reduce((s,x)=>s+x[k],0),d=(a,b)=>b?a/b:null;
+    const exRow=x=>'<tr><td class="sticky"><strong>'+esc(x.n)+'</strong><br><small>'+x.houses+' casa(s)</small></td><td>'+imoney(x.metaM)+'</td><td>'+imoney(x.proj)+'</td><td>'+imoney(x.real)+'</td><td>'+imoney(x.prev)+'</td><td class="calc '+pctCls(x.pProj)+'">'+ipct(x.pProj)+'</td><td class="calc '+pctCls(x.pReal)+'">'+ipct(x.pReal)+'</td><td class="calc '+pctCls(x.pPrev)+'">'+ipct(x.pPrev)+'</td><td>'+imoney(x.metaO)+'</td><td>'+imoney(x.os)+'</td><td class="calc '+pctCls(x.pOs)+'">'+ipct(x.pOs)+'</td><td>'+imoney(x.metaT)+'</td><td>'+imoney(x.tProj)+'</td><td>'+imoney(x.tReal)+'</td><td>'+imoney(x.tPrev)+'</td><td class="calc '+pctCls(x.ptProj)+'">'+ipct(x.ptProj)+'</td><td class="calc '+pctCls(x.ptReal)+'">'+ipct(x.ptReal)+'</td><td class="calc '+pctCls(x.ptPrev)+'">'+ipct(x.ptPrev)+'</td></tr>';
+    const tot={n:'TOTAL',houses:T('houses'),metaM:T('metaM'),proj:T('proj'),real:T('real'),prev:T('prev'),metaO:T('metaO'),os:T('os'),metaT:T('metaT'),tProj:T('tProj'),tReal:T('tReal'),tPrev:T('tPrev')};Object.assign(tot,{pProj:d(tot.proj,tot.metaM),pReal:d(tot.real,tot.metaM),pPrev:d(tot.prev,tot.metaM),pOs:d(tot.os,tot.metaO),ptProj:d(tot.tProj,tot.metaT),ptReal:d(tot.tReal,tot.metaT),ptPrev:d(tot.tPrev,tot.metaT)});
+    $('implControl').innerHTML='<table class="impl-table"><thead><tr class="grp"><th></th><th colspan="7">MRR</th><th colspan="3">One-Shot</th><th colspan="7">Total</th></tr><tr><th class="sticky">Colaborador</th><th>Meta</th><th>Projetado</th><th>Real</th><th>Previsto</th><th>% projetado</th><th>% real</th><th>% previsto</th><th>Meta</th><th>Real</th><th>% real</th><th>Meta</th><th>Projetado</th><th>Real</th><th>Real prev.</th><th>% projetado</th><th>% real</th><th>% real prev.</th></tr></thead><tbody>'+ex.map(exRow).join('')+(ex.length>1?exRow(tot).replace('<tr>','<tr class="total-row">'):'')+'</tbody></table>';
+    const risk=I.rows.filter(r=>{const c=implCalc(r);return c.mrrPrevPct!=null&&c.mrrPrevPct<.7&&(!S.implExec||r.exec===S.implExec)});
+    $('implKpis').innerHTML=[['Casas no mês',String(rows.length),risk.length?risk.length+' com previsão de MRR abaixo de 70%':'nenhuma casa em risco'],['MRR projetado · real',imoney(tot.proj)+' · '+imoney(tot.real),'previsto até o fim: '+imoney(tot.prev)+' ('+ipct(tot.pPrev)+' da meta)'],['One-Shot realizado',imoney(tot.os),ipct(tot.pOs)+' da meta de '+imoney(tot.metaO)],['Total real',imoney(tot.tReal),ipct(tot.ptReal)+' da meta · previsto '+ipct(tot.ptPrev)]].map(([l,v,s])=>'<article class="card kpi"><div class="kpi-head"><div class="kpi-label">'+l+'</div></div><div class="kpi-value" style="font-size:22px">'+v+'</div><div class="kpi-sub">'+esc(s)+'</div></article>').join('')}
+  function implNewRow(o){return Object.assign({id:uid(),signDate:'',prevCom:'',prevCs:'',implDate:'',tipo:'',exec:'',login:'',house:'',status:'Aguardando implantação',note:'',tpv:'',tpvReal:'',mrrProj:'',mrrReal:'',totem:'',osProj:'',osReal:''},o||{})}
+  function implTouch(){S.implDirty=true;renderImpl()}
+  function implImport(){const have=new Set(S.impl.rows.map(r=>r.dealId).filter(Boolean)),prev=previousMonthKey(firebaseMonth);
+    const cand=S.deals.filter(d=>d.stage==='ganho'&&!have.has(d.id)&&[prev,firebaseMonth].includes(monthOf(d.signedDate)));
+    if(!cand.length){notify('Nenhuma casa assinada nova em '+monthName(prev)+' ou '+monthName(firebaseMonth));return}
+    cand.forEach(d=>S.impl.rows.push(implNewRow({dealId:d.id,house:d.house,exec:d.exec,signDate:d.signedDate||'',mrrProj:d.mrr||'',osProj:d.os||'',tpv:d.tpv||''})));notify(cand.length+' casa(s) importada(s) das negociações assinadas');implTouch()}
+  async function implSaveDoc(){const I=S.impl;I.updatedAt=new Date().toISOString();I.by=myName();const ok=await dbSet('sq3_implantacao',Object.assign({},I,{id:firebaseMonth,month:firebaseMonth}));if(ok){S.implDirty=false;audit('Gestão de implantação salva',monthName(firebaseMonth)+' · '+I.rows.length+' casa(s)')}notify(ok?'Apuração salva':'Salva neste navegador · sincroniza depois');renderImpl()}
+  async function implPush(){const ex=implExecRows().filter(x=>executives.some(e=>e.name===x.n));if(!ex.length)return;
+    if(!(await askConfirm('Lançar o realizado da apuração em “Meus resultados” de '+monthName(firebaseMonth)+'? '+ex.map(x=>x.n+': MRR '+imoney(x.real)+' · OS '+imoney(x.os)).join(' | ')+'. Isso substitui o MRR e o One-Shot realizados do mês e atualiza a comissão.','Lançar')))return;
+    ex.forEach(x=>{const e=executives.find(y=>y.name===x.n);e.mrr=Math.round(x.real);e.os=Math.round(x.os)});refreshMonthViews();await saveFirebaseData();audit('Realizado lançado a partir da apuração',monthName(firebaseMonth)+' · '+ex.map(x=>x.n+' '+Math.round(x.real)+'/'+Math.round(x.os)).join(' · '));notify('Realizado lançado: comissão e funil atualizados');renderAll()}
+  function bindImpl(){const box=$('implantacao');
+    box.addEventListener('change',e=>{const t=e.target;if(t.dataset.impl){const[id,k]=t.dataset.impl.split('|'),r=S.impl.rows.find(x=>x.id===id);if(!r)return;r[k]=IMPL_NUM.includes(k)?(t.value===''?'':Number(t.value)):t.value;implTouch();return}
+      if(['impl_start','impl_end','impl_update'].includes(t.id)){S.impl[t.id.slice(5)]=t.value;implTouch()}if(t.id==='implExec'){S.implExec=t.value;renderImpl()}});
+    box.addEventListener('click',async e=>{const b=e.target.closest('[data-impl-del]');if(b){const r=S.impl.rows.find(x=>x.id===b.dataset.implDel);if(r&&(await askConfirm('Remover a linha “'+(r.house||'sem nome')+'”?','Remover'))){S.impl.rows=S.impl.rows.filter(x=>x!==r);implTouch()}}});
+    $('implAdd').addEventListener('click',()=>{S.impl.rows.push(implNewRow({exec:S.implExec||''}));implTouch();setTimeout(()=>{const ins=document.querySelectorAll('#implTable input[data-impl$="|house"]');if(ins.length)ins[ins.length-1].focus()},50)});
+    $('implImport').addEventListener('click',implImport);$('implSave').addEventListener('click',implSaveDoc);$('implPush').addEventListener('click',implPush);
+    window.addEventListener('beforeunload',e=>{if(S.implDirty){e.preventDefault();e.returnValue=''}})}
+
   /* ---------- Orquestração ---------- */
-  function renderAll(){if(!S.me)return;[renderOrg,renderCommission,renderCoord,renderCommPolicy,renderResults,renderRoutine,renderDeals,renderReview,renderTeam,renderDecisions,renderAdmin,renderBacklog,renderPipelineForecast,setBanner].forEach(fn=>{try{fn()}catch(e){console.error(e)}})}
+  function renderAll(){if(!S.me)return;[renderImpl,renderOrg,renderCommission,renderCoord,renderCommPolicy,renderResults,renderRoutine,renderDeals,renderReview,renderTeam,renderDecisions,renderAdmin,renderBacklog,renderPipelineForecast,setBanner].forEach(fn=>{try{fn()}catch(e){console.error(e)}})}
   function init(){buildRoutineFields();$('segList').innerHTML=L.segments.map(s=>'<option value="'+esc(s)+'">').join('');
     ['saveOperation','saveActions','addHouse','addCuration'].forEach(id=>$(id)&&$(id).classList.add('gestor-only'));document.querySelector('.nav-item[data-view="editor"]').classList.add('gestor-only');
     document.body.classList.add('locked');setLoginMode('login');
@@ -1472,10 +1565,10 @@
     document.querySelectorAll('[data-period]').forEach(b=>b.addEventListener('click',()=>renderHistory()));
     $('weeklyResultRows').addEventListener('input',()=>{clearTimeout(init.h);init.h=setTimeout(renderHistory,400)});
     $('exportBtn').addEventListener('click',exportAll);
-    const periodBar=document.querySelector('.content > .period-bar'),hidePeriod=['org','commission','coordcomm','results','routine','deals','review','team','backlog','decisions','admin'];document.querySelectorAll('[data-view],[data-jump]').forEach(b=>b.addEventListener('click',()=>{periodBar.style.display=hidePeriod.includes(b.dataset.view||b.dataset.jump)?'none':''}));
-    window.sq3MonthHooks=(window.sq3MonthHooks||[]).concat([()=>{if(!S.me)return;S.results={};loadResults();reloadRoutine();renderHistory();renderAll()}]);
+    const periodBar=document.querySelector('.content > .period-bar'),hidePeriod=['implantacao','org','commission','coordcomm','results','routine','deals','review','team','backlog','decisions','admin'];document.querySelectorAll('[data-view],[data-jump]').forEach(b=>b.addEventListener('click',()=>{periodBar.style.display=hidePeriod.includes(b.dataset.view||b.dataset.jump)?'none':''}));
+    window.sq3MonthHooks=(window.sq3MonthHooks||[]).concat([()=>{if(!S.me)return;S.results={};loadResults();if(S.implDirty)notify('Atenção: a apuração do mês anterior tinha alterações não salvas');S.impl=null;loadImpl();reloadRoutine();renderHistory();renderAll()}]);
     const origSave=window.saveFirebaseData;window.saveFirebaseData=async function(){const ok=await origSave.apply(this,arguments);if(ok&&isGestor()){for(const e of executives){const cur=S.results[e.name];if(!cur||JSON.stringify(normRes(cur))!==JSON.stringify(normRes(e)))await persistResult(e)}}return ok};
-    bindOrg();$('rsExec').addEventListener('change',renderResults);$('cmExec').addEventListener('change',renderCommission);$('ccSave').addEventListener('click',saveCoord);$('adSaveComm').addEventListener('click',saveCommPolicy);$('rsSave').addEventListener('click',saveResults);
+    bindOrg();bindImpl();$('rsExec').addEventListener('change',renderResults);$('cmExec').addEventListener('change',renderCommission);$('ccSave').addEventListener('click',saveCoord);$('adSaveComm').addEventListener('click',saveCommPolicy);$('rsSave').addEventListener('click',saveResults);
     waitFor('_auth').then(a=>{if(a)a.onChange(onAuthUser);else showLogin('login','', 'Não foi possível carregar o login. Recarregue a página.')})}
   init();
 })();
