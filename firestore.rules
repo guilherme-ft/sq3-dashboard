@@ -15,15 +15,18 @@ service cloud.firestore {
     // e-mail confirmado (Google ou link) OU conta criada pelo master com senha provisória
     function signedIn() { return authed() && (request.auth.token.email_verified == true
                             || (hasProfile() && profile().get('createdByMaster', false) == true)); }
-    // o master sempre precisa de e-mail confirmado (Google da Zig ou link de confirmação)
-    function isMaster() { return authed() && request.auth.token.email_verified == true
-                            && myEmail() == 'guilherme.freitas@zig.fun'; }
+    // master: e-mail confirmado (Google da Zig) OU a conta de senha já criada por ele (UID fixo)
+    function isMaster() { return authed() && myEmail() == 'guilherme.freitas@zig.fun'
+                            && (request.auth.token.email_verified == true
+                                || request.auth.uid == 'THvRFyXHgShDbsLqwVKYhzJnEX93'); }
     function isMember() { return isMaster() || (signedIn() && hasProfile() && profile().status == 'ativo'); }
     function isGestor() { return isMaster() || (isMember() && profile().role in ['gestor', 'master']); }
     // o registro precisa estar no e-mail E no nome de quem está logado
     function ownsNew()  { return request.resource.data.execEmail == myEmail()
                               && request.resource.data.exec == profile().name; }
-    function ownsOld()  { return resource.data.execEmail == myEmail(); }
+    // registro existente é dele: pelo e-mail, ou criado pela gestão antes do login (sem e-mail) com o nome dele
+    function ownsOld()  { return resource.data.execEmail == myEmail()
+                              || (resource.data.get('execEmail', '') == '' && resource.data.exec == profile().name); }
 
     // Cadastro da equipe: só o master altera. Cada um lê o próprio cadastro para entrar
     // e só pode marcar que trocou a senha provisória (nenhum outro campo).
@@ -77,6 +80,11 @@ service cloud.firestore {
       allow create: if isGestor() || (isMember() && ownsNew());
       allow update: if isGestor() || (isMember() && ownsOld() && ownsNew());
       allow delete: if isMaster();
+    }
+
+    // Dados privados do master (ex.: configuração da comissão da coordenação)
+    match /sq3_private/{docId} {
+      allow read, write: if isMaster();
     }
 
     // Histórico de alterações: qualquer membro registra, ninguém edita nem apaga, só gestores leem

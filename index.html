@@ -169,6 +169,12 @@
     .refl-grid{grid-template-columns:repeat(2,1fr);margin-top:14px}.refl{padding:16px}.refl h5{margin:12px 0 4px;font-size:8px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.refl p{margin:0;font-size:10px;line-height:1.6;white-space:pre-wrap}.refl.missing{background:#FFFCF2;border-color:#F5D789}
     .role-pill{display:inline-flex;padding:4px 8px;border-radius:999px;font-size:8px;font-weight:900;background:var(--soft);color:var(--royal)}.role-pill.master{background:var(--deep);color:#fff}.role-pill.inativo{background:#F2F2F2;color:#7A7A7A}
     .list-editor{grid-template-columns:repeat(3,1fr)}
+    .cm-hero{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:center;padding:22px;background:linear-gradient(128deg,var(--deep),var(--royal));color:#fff;border:0}.cm-hero .eyebrow{color:var(--pool)}.cm-hero .panel-sub{color:rgba(255,255,255,.75)}
+    .cm-total{font-size:40px;font-weight:900;letter-spacing:-.04em;margin:4px 0}.cm-note{font-size:10px;line-height:1.6;color:rgba(255,255,255,.85);padding:14px;border-radius:14px;background:rgba(255,255,255,.08)}
+    .cm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.cm-grid span{display:block;font-size:8px;font-weight:900;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}.cm-grid strong{font-size:13px}
+    .cm-calc{font-size:11px;color:var(--text)}.cm-final{color:var(--green);font-size:14px}.cm-hint{margin-top:10px;padding:10px 12px;border-radius:11px;background:var(--soft);color:var(--deep);font-size:10px;line-height:1.5}.cm-hint.ok{background:#EBF8F4;color:var(--green)}
+    .cm-near{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #EDF1F5;font-size:10px}
+    @media(max-width:760px){.cm-hero{grid-template-columns:1fr}.cm-grid{grid-template-columns:repeat(2,1fr)}}
     .rs-in{width:78px!important}.sug{display:block;font-size:8px;color:var(--muted);margin-top:3px}.locked{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:9px;background:#F2F4F7;color:var(--text);font-weight:900;font-size:10px}.locked:before{content:'';width:8px;height:9px;border:2px solid #8A97A8;border-top-width:3px;border-radius:2px;box-sizing:border-box}.locked.big{height:38px;font-size:12px;width:100%}.total-row td{background:#F7F9FC}.list-editor textarea{min-height:150px}
     @media(max-width:1100px){.refl-grid,.list-editor{grid-template-columns:1fr}}
   </style>
@@ -193,12 +199,14 @@
     <nav class="nav">
       <button class="nav-item" data-view="results"><span class="nav-icon">▦</span>Meus resultados</button>
       <button class="nav-item" data-view="routine"><span class="nav-icon">☀</span>Minha rotina e semana</button>
+      <button class="nav-item" data-view="commission"><span class="nav-icon">$</span>Minha comissão</button>
       <button class="nav-item" data-view="deals"><span class="nav-icon">⌂</span>Minhas negociações<span class="nav-count" id="navDealsCount"></span></button>
     </nav>
     <div class="nav-label">Gestão</div>
     <nav class="nav">
       <button class="nav-item" data-view="review"><span class="nav-icon">⚑</span>Pipeline review<span class="nav-count risk" id="navReviewCount"></span></button>
       <button class="nav-item" data-view="editor"><span class="nav-icon">⚙</span>Editor de dados</button>
+      <button class="nav-item master-only" data-view="coordcomm"><span class="nav-icon">★</span>Comissão da coordenação</button>
       <button class="nav-item master-only" data-view="admin"><span class="nav-icon">⚿</span>Equipe e acessos</button>
     </nav>
     <div class="nav-label">Inteligência</div>
@@ -290,6 +298,24 @@
         <div class="section-head" style="margin-top:0"><div><h2>Meus resultados do mês</h2><p>Você lança e corrige os seus números. As metas são definidas pela coordenação e ficam travadas.</p></div><button class="primary-btn" id="rsSave">Salvar meus resultados</button></div>
         <div class="card filter-bar"><div class="field"><label for="rsExec">Executivo</label><select id="rsExec"></select></div><div class="field"><label>Mês</label><div style="height:38px;display:flex;align-items:center;font-size:12px;font-weight:900" id="rsMonth">—</div></div><div class="hint" style="font-size:10px;align-self:center">Para lançar outro mês, troque o mês no topo da página.</div></div>
         <div id="rsBody"></div>
+      </section>
+      <section class="view" id="commission">
+        <div class="data-banner" data-banner></div>
+        <div class="section-head" style="margin-top:0"><div><h2>Minha comissão</h2><p>Estimativa pela Política de Premiação Outbound (vigência jan/2026). Cada executivo vê só a própria comissão; o master vê a de todos.</p></div></div>
+        <div class="card filter-bar"><div class="field"><label for="cmExec">Executivo</label><select id="cmExec"></select></div><div class="field"><label>Mês</label><div style="height:38px;display:flex;align-items:center;font-size:12px;font-weight:900" id="cmMonth">—</div></div><div class="hint" style="font-size:10px;align-self:center">Usa o realizado lançado em “Meus resultados”. Troque o mês no topo da página.</div></div>
+        <div id="cmBody"></div>
+        <div id="cmTeam"></div>
+      </section>
+      <section class="view" id="coordcomm">
+        <div class="data-banner" data-banner></div>
+        <div class="section-head" style="margin-top:0"><div><h2>Comissão da coordenação</h2><p>Política de Premiação do Coordenador (vigência mai/2026). Só você vê esta tela.</p></div><button class="primary-btn" id="ccSave">Salvar configuração</button></div>
+        <article class="card form-card"><div class="form-grid">
+          <div class="field"><label for="ccSva">Salário Variável Alvo (R$)</label><input id="ccSva" type="number" min="0"></div>
+          <div class="field"><label for="ccWm">Peso MRR (%) · o restante vai para One-Shot</label><input id="ccWm" type="number" min="0" max="100"></div>
+          <div class="field"><label for="ccCrit">“Executivo na meta” significa</label><select id="ccCrit"><option value="total">Meta total ≥ 100% (MRR + One-Shot)</option><option value="ambos">MRR e One-Shot ≥ 100%</option><option value="mrr">Só MRR ≥ 100%</option></select></div>
+          <div class="field"><label for="ccAdm">Data de admissão (regra de transição)</label><input id="ccAdm" type="date"><div class="hint">Garante 50% do SVA nos 3 primeiros meses completos.</div></div>
+        </div></article>
+        <div id="ccBody" style="margin-top:16px"></div>
       </section>
       <section class="view" id="routine">
         <div class="data-banner" data-banner></div>
@@ -391,6 +417,8 @@
         <div class="section-head" style="margin-top:0"><div><h2>Equipe e acessos</h2><p>Só o master vê esta área. Ninguém é apagado: quem sai fica inativo e todo o histórico continua nas análises.</p></div><button class="primary-btn" id="adAdd">+ Adicionar pessoa</button></div>
         <div class="card table-card"><div class="table-wrap"><table><thead><tr><th>Nome</th><th>E-mail de login</th><th>Papel</th><th>Login</th><th>Status</th><th>Desde / saída</th><th>Casas abertas</th><th></th></tr></thead><tbody id="adUsers"></tbody></table></div></div>
         <div id="adOrphans"></div>
+        <div class="section-head"><div><h2>Política de premiação dos executivos</h2><p>Metas e fatores por nível e multiplicadores por faixa de atingimento. Já vem com os valores da política de jan/2026.</p></div><button class="primary-btn" id="adSaveComm">Salvar política</button></div>
+        <article class="card table-card" id="adComm"></article>
         <div class="section-head"><div><h2>Listas dos formulários</h2><p>Uma opção por linha. As opções novas aparecem na hora para todos, e os registros antigos não mudam.</p></div><button class="primary-btn" id="adSaveLists">Salvar listas</button></div>
         <article class="card form-card"><div class="form-grid list-editor" id="adLists"></div></article>
         <div class="section-head"><div><h2>Histórico de alterações</h2><p>Toda criação, edição e exclusão fica registrada. Casas excluídas podem ser restauradas.</p></div></div>
@@ -531,7 +559,7 @@
     <div class="field"><label for="lgEmail">E-mail</label><input id="lgEmail" type="email" autocomplete="username" placeholder="nome@zig.fun"></div>
     <div class="field"><label for="lgPass">Senha</label><input id="lgPass" type="password" autocomplete="current-password"></div>
     <button class="primary-btn" id="lgSubmit">Entrar</button>
-    <div class="login-links"><button id="lgModeBtn">Primeiro acesso? Criar senha</button><button id="lgReset">Esqueci a senha</button></div>
+    <div class="login-links"><button id="lgModeBtn" style="display:none">Primeiro acesso? Criar senha</button><span style="font-size:10px;color:var(--muted)">Primeiro acesso: use a senha provisória que você recebeu.</span><button id="lgReset">Esqueci a senha</button></div>
   </div>
   <div id="lgNew" style="display:none">
     <div class="field"><label for="lgNew1">Nova senha</label><input id="lgNew1" type="password" autocomplete="new-password" placeholder="mínimo 8 caracteres"></div>
@@ -564,7 +592,7 @@
     appendLog:async(col,id,entry,patch)=>{try{await updateDoc(doc(firebaseDb,col,id),{...patch,log:arrayUnion(entry)});return true}catch(e){console.error(e);return false}}
   };
   window._auth={
-    onChange:cb=>onAuthStateChanged(auth,u=>cb(u?{email:(u.email||"").toLowerCase(),verified:u.emailVerified,provider:(u.providerData[0]||{}).providerId||""}:null)),
+    onChange:cb=>onAuthStateChanged(auth,u=>cb(u?{uid:u.uid,email:(u.email||"").toLowerCase(),verified:u.emailVerified,provider:(u.providerData[0]||{}).providerId||""}:null)),
     google:async()=>{const p=new GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});await signInWithPopup(auth,p)},
     login:(e,p)=>signInWithEmailAndPassword(auth,e,p),
     signup:async(e,p)=>{const c=await createUserWithEmailAndPassword(auth,e,p);await sendEmailVerification(c.user)},
@@ -577,7 +605,7 @@
   };
 </script>
 <script>
-  const labels={overview:'Resumo executivo',funnel:'1. Funil comercial',revenue:'2. Receita',forecast:'3. Forecast',operation:'4. Implantações & TPV',actions:'5. Gaps & Plano de ação',backlog:'6. Backlog do próximo mês',history:'Histórico',editor:'Editor de dados',results:'Meus resultados',routine:'Minha rotina e semana',decisions:'Resumo semanal e decisões',admin:'Equipe e acessos',deals:'Minhas negociações',review:'Pipeline review',team:'Equipe · o que está funcionando'};
+  const labels={overview:'Resumo executivo',funnel:'1. Funil comercial',revenue:'2. Receita',forecast:'3. Forecast',operation:'4. Implantações & TPV',actions:'5. Gaps & Plano de ação',backlog:'6. Backlog do próximo mês',history:'Histórico',editor:'Editor de dados',results:'Meus resultados',commission:'Minha comissão',coordcomm:'Comissão da coordenação',routine:'Minha rotina e semana',decisions:'Resumo semanal e decisões',admin:'Equipe e acessos',deals:'Minhas negociações',review:'Pipeline review',team:'Equipe · o que está funcionando'};
   const levelGoals={1:{mrr:3000,os:4000},2:{mrr:5000,os:8000},3:{mrr:8500,os:12500},4:{mrr:10000,os:15000},5:{mrr:15000,os:20000}};
   const wk=(ag,re,pr,fo,co)=>({ag,re,pr,fo,co});
   const executives=[
@@ -709,7 +737,7 @@
 (function(){
   'use strict';
   /* ---------- Catálogos (as listas editáveis vêm de sq3_config/lists) ---------- */
-  const MASTER='guilherme.freitas@zig.fun';
+  const MASTER='guilherme.freitas@zig.fun',MASTER_UID='THvRFyXHgShDbsLqwVKYhzJnEX93';
   const STAGES=[
     {id:'agendada',name:'Reunião agendada',p:.10},
     {id:'realizada',name:'Reunião realizada',p:.20},
@@ -809,7 +837,7 @@
   async function loadAll(){const db=await waitFor('_db');const cfg=db?await db.get('sq3_config','lists'):null;if(cfg&&!cfg.__error)Object.keys(DEFAULT_LISTS).forEach(k=>{if(Array.isArray(cfg[k])&&cfg[k].length)L[k]=cfg[k]});
     const since=addDays(mondayOf(todayISO()),-7*20);
     await Promise.all([loadCol('sq3_users','users'),loadCol('sq3_deals','deals',null,null,null,normalizeDeal),loadCol('sq3_rotina','routine',[['month','in',routineMonths()]]),loadCol('sq3_semana','weekly',[['weekStart','>=',since]]),isMaster()?loadCol('sq3_audit','audit',null,['at','desc'],200):Promise.resolve()]);
-    syncPending();renderAll()}
+    syncPending();loadCommission();renderAll()}
   async function reloadRoutine(){await loadCol('sq3_rotina','routine',[['month','in',routineMonths()]]);renderAll()}
   async function appendLog(deal,entry,patch){const now=new Date().toISOString();Object.assign(deal,patch||{},{updatedAt:now});deal.log=[...(deal.log||[]),entry];upsertDealLocal(deal);
     const db=await waitFor('_db');let ok=db?await db.appendLog('sq3_deals',deal.id,entry,Object.assign({},patch||{},{updatedAt:now})):false;if(!ok)ok=await dbSet('sq3_deals',deal);else clearPending('sq3_deals',deal.id);setBanner();return ok}
@@ -823,12 +851,12 @@
     loginMsg(msg||'');renderDemoUsers();if(state==='newpass')setTimeout(()=>$('lgNew1').focus(),50)}
   function loginMsg(t,cls){$('lgMsg').textContent=t;$('lgMsg').className='login-msg '+(cls||'')}
   function setLoginMode(mode){S.loginMode=mode;$('lgSubmit').textContent=mode==='signup'?'Criar senha e entrar':'Entrar';$('lgModeBtn').textContent=mode==='signup'?'Já tenho senha':'Primeiro acesso? Criar senha';$('lgPass').autocomplete=mode==='signup'?'new-password':'current-password';loginMsg(mode==='signup'?'Use o e-mail cadastrado pela coordenação e uma senha com pelo menos 8 caracteres.':'')}
-  const AUTH_ERR={'auth/invalid-credential':'E-mail ou senha incorretos.','auth/wrong-password':'E-mail ou senha incorretos.','auth/user-not-found':'E-mail sem senha cadastrada. Use “Primeiro acesso” ou “Entrar com Google”.','auth/email-already-in-use':'Este e-mail já tem acesso. Use “Já tenho senha” ou “Entrar com Google”.','auth/weak-password':'Senha fraca: use pelo menos 8 caracteres.','auth/invalid-email':'E-mail inválido.','auth/popup-closed-by-user':'Login cancelado.','auth/unauthorized-domain':'Este endereço não está autorizado no Firebase (Authentication › Settings › Authorized domains).','auth/too-many-requests':'Muitas tentativas. Aguarde alguns minutos.'};
+  const AUTH_ERR={'auth/account-exists-with-different-credential':'Este e-mail já tem login com senha. Entre com e-mail e senha.','auth/invalid-credential':'E-mail ou senha incorretos.','auth/wrong-password':'E-mail ou senha incorretos.','auth/user-not-found':'E-mail sem senha cadastrada. Use “Primeiro acesso” ou “Entrar com Google”.','auth/email-already-in-use':'Este e-mail já tem acesso. Use “Já tenho senha” ou “Entrar com Google”.','auth/weak-password':'Senha fraca: use pelo menos 8 caracteres.','auth/invalid-email':'E-mail inválido.','auth/popup-closed-by-user':'Login cancelado.','auth/unauthorized-domain':'Este endereço não está autorizado no Firebase (Authentication › Settings › Authorized domains).','auth/too-many-requests':'Muitas tentativas. Aguarde alguns minutos.'};
   const authErr=e=>AUTH_ERR[e&&e.code]||('Não foi possível entrar ('+((e&&e.code)||'erro')+').');
   function renderDemoUsers(){const box=$('lgDemo');if(!window.__demoUsers){box.style.display='none';return}box.style.display='';box.innerHTML='<div class="panel-sub" style="margin:0 0 4px">Demo: entre como</div>'+window.__demoUsers.map(u=>'<button data-demo-login="'+esc(u.email)+'">'+esc(u.name)+'<small>'+esc(u.label)+'</small></button>').join('')}
   async function onAuthUser(u){if(!u){showLogin('login');return}
     const db=await waitFor('_db');let prof=db?await db.get('sq3_users',u.email):null;if(prof&&prof.__error)prof=null;
-    if(!u.verified&&u.provider==='password'&&!(prof&&prof.createdByMaster&&u.email!==MASTER)){showLogin('verify',u.email);return}
+    const masterAccount=u.email===MASTER&&u.uid===MASTER_UID;if(!u.verified&&u.provider==='password'&&!masterAccount&&!(prof&&prof.createdByMaster&&u.email!==MASTER)){showLogin('verify',u.email);return}
     if(u.email===MASTER){if(!prof||prof.role!=='master'||prof.status!=='ativo'){prof=Object.assign({id:MASTER,email:MASTER,name:'Guilherme Freitas',since:todayISO()},prof||{},{role:'master',status:'ativo'});await dbSet('sq3_users',prof)}}
     if(!prof||prof.status!=='ativo'){showLogin('blocked',u.email);return}
     if(prof.mustChangePassword&&u.provider==='password'){S.pendingProf=prof;showLogin('newpass',u.email);return}
@@ -916,7 +944,7 @@
     const q=f.q.trim().toLowerCase();
     const list=base.filter(d=>f.stage==='all'||(f.stage==='open'?isOpen(d):d.stage===f.stage)).filter(d=>!q||[d.house,d.segment,d.source,d.sourceDetail,d.channel,d.exec,d.hookText,...hooksOf(d)].join(' ').toLowerCase().includes(q))
       .sort((a,b)=>(isOpen(b)-isOpen(a))||(alertsOf(b).length-alertsOf(a).length)||String(b.updatedAt).localeCompare(String(a.updatedAt)));
-    $('dlRows').innerHTML=list.length?list.map(d=>{const over=d.nextActionDate&&d.nextActionDate<todayISO()&&isOpen(d);return '<tr><td><strong>'+esc(d.house)+'</strong><br><small>'+esc(d.exec)+'</small></td><td>'+esc(d.segment||'—')+'</td><td>'+esc(d.source||'—')+'</td><td>'+esc(d.channel||'—')+'<br><small>'+esc(d.contactTime||'--:--')+' · '+esc(weekdayOf(d.contactDate)||'')+' '+fmtDate(d.contactDate)+'</small></td><td>'+stageChip(d)+'<br><small>'+(isOpen(d)?'há '+(daysInStage(d)??0)+' dia(s)':d.stage==='ganho'?'assinado '+fmtDate(d.signedDate):esc(d.lossReason||''))+'</small></td><td>'+tempChip(d.temp)+'</td><td>'+money(d.mrr)+'</td><td>'+money(d.os)+'</td><td style="max-width:220px">'+(isOpen(d)?esc(d.nextAction||'—')+'<br><small class="'+(over?'risk':'')+'">'+fmtDate(d.nextActionDate)+'</small>':'<small>—</small>')+'</td><td style="max-width:220px">'+alertChips(alertsOf(d),2)+'</td><td><button class="link-btn" data-edit-deal="'+esc(d.id)+'">'+(canEditDeal(d)?'Editar':'Ver')+'</button></td></tr>'}).join(''):'<tr><td colspan="11" class="operation-empty"><strong>'+(S.deals.length?'Nenhuma casa neste filtro':'Nenhuma casa cadastrada ainda')+'</strong>Use “+ Nova casa” sempre que marcar uma reunião.</td></tr>';
+    $('dlRows').innerHTML=list.length?list.map(d=>{const over=d.nextActionDate&&d.nextActionDate<todayISO()&&isOpen(d);return '<tr><td><strong>'+esc(d.house)+'</strong><br><small>'+esc(d.exec)+'</small></td><td>'+esc(d.segment||'—')+'</td><td>'+esc(d.source||'—')+'</td><td>'+esc(d.channel||'—')+'<br><small>'+esc(d.contactTime||'--:--')+' · '+esc(weekdayOf(d.contactDate)||'')+' '+fmtDate(d.contactDate)+'</small></td><td>'+stageChip(d)+'<br><small>'+(isOpen(d)?'há '+(daysInStage(d)??0)+' dia(s)':d.stage==='ganho'?'assinado '+fmtDate(d.signedDate):esc(d.lossReason||''))+'</small>'+(d.stage==='ganho'&&canSeeCommission(d.exec)?(()=>{const hc=houseCommission(d);return hc?'<br><span class="chip ok">comissão '+(hc.est!=null?'~'+brl(hc.est):brl(hc.gross)+' bruta')+'</span>':''})():'')+'</td><td>'+tempChip(d.temp)+'</td><td>'+money(d.mrr)+'</td><td>'+money(d.os)+'</td><td style="max-width:220px">'+(isOpen(d)?esc(d.nextAction||'—')+'<br><small class="'+(over?'risk':'')+'">'+fmtDate(d.nextActionDate)+'</small>':'<small>—</small>')+'</td><td style="max-width:220px">'+alertChips(alertsOf(d),2)+'</td><td><button class="link-btn" data-edit-deal="'+esc(d.id)+'">'+(canEditDeal(d)?'Editar':'Ver')+'</button></td></tr>'}).join(''):'<tr><td colspan="11" class="operation-empty"><strong>'+(S.deals.length?'Nenhuma casa neste filtro':'Nenhuma casa cadastrada ainda')+'</strong>Use “+ Nova casa” sempre que marcar uma reunião.</td></tr>';
     $('navDealsCount').textContent=S.deals.filter(d=>isOpen(d)&&(isGestor()||d.exec===myName())).length||''}
   function updateSummaryCount(){const n=$('dmSummary').value.trim().length;$('dmSummaryCount').textContent=n+' / mínimo 40 caracteres';$('dmSummaryCount').style.color=n>=40?'var(--green)':''}
   function toggleStageBoxes(){const st=$('dmStage').value;$('dmWonBox').style.display=st==='ganho'?'':'none';$('dmLostBox').style.display=st==='perdido'?'':'none';if(st==='ganho'&&!$('dmSigned').value)$('dmSigned').value=todayISO();$('dmMeetReq').textContent=st==='agendada'?'*':'';$('dmNextReq').textContent=st&&!['agendada','ganho','perdido'].includes(st)?'*':'';updateSummaryCount()}
@@ -1232,8 +1260,71 @@
     const ok=await persistResult(e);if(isGestor()&&name!==myName())audit('Resultados editados',name+' · '+monthName(firebaseMonth)+' · MRR '+before.mrr+' → '+e.mrr+' · OS '+before.os+' → '+e.os);
     refreshMonthViews();renderHistory();renderResults();notify(ok?'Resultados salvos':'Salvos neste navegador · sincroniza depois')}
 
+  /* ---------- Comissão (política de premiação) ---------- */
+  const DEFAULT_COMM={levels:{1:{mrr:3000,os:4000,fMrr:.12,fOs:.10},2:{mrr:5000,os:8000,fMrr:.14,fOs:.12},3:{mrr:8500,os:12500,fMrr:.20,fOs:.18},4:{mrr:10000,os:15000,fMrr:.22,fOs:.20},5:{mrr:15000,os:20000,fMrr:.25,fOs:.23}},tiers:[[0,0],[.6,.6],[.7,.7],[.8,.9],[.9,.95],[1,1.1],[1.2,1.2]]};
+  const DEFAULT_COORD={sva:0,wMrr:.6,wOs:.4,criterion:'total',acc:[[0,-.25],[5,-.15],[6,-.10],[7,0],[8,.10]],admission:''};
+  S.comm=JSON.parse(JSON.stringify(DEFAULT_COMM));S.coord=JSON.parse(JSON.stringify(DEFAULT_COORD));
+  const brl=v=>'R$ '+Number(Math.round(v||0)).toLocaleString('pt-BR');
+  const pctf=v=>(Math.round((v||0)*1000)/10).toLocaleString('pt-BR')+'%';
+  const multOf=att=>{let m=0;S.comm.tiers.forEach(([min,v])=>{if(att>=min-1e-9)m=v});return m};
+  const nextTier=att=>S.comm.tiers.find(([min])=>min>att+1e-9)||null;
+  const levelOf=e=>S.comm.levels[e&&e.level]||S.comm.levels[1];
+  function calcPart(real,goal,f){const att=goal?real/goal:0,mult=multOf(att),gross=real*f,nt=nextTier(att);let hint=null;if(nt&&goal){const target=goal*nt[0];hint={need:target-real,at:nt[0],mult:nt[1],final:target*f*nt[1]}}return{real,goal,att,mult,f,gross,final:gross*mult,hint}}
+  function calcExec(e){const L=levelOf(e);const m=calcPart(Number(e.mrr)||0,Number(e.mrrGoal)||0,L.fMrr),o=calcPart(Number(e.os)||0,Number(e.osGoal)||0,L.fOs);return{L,m,o,total:m.final+o.final}}
+  const canSeeCommission=name=>isMaster()||name===myName();
+  function houseCommission(d){const e=executives.find(x=>x.name===d.exec);if(!e)return null;const L=levelOf(e),gross=(Number(d.mrr)||0)*L.fMrr+(Number(d.os)||0)*L.fOs;if(monthOf(d.signedDate)!==firebaseMonth)return{gross,est:null,L};const c=calcExec(e);return{gross,est:(Number(d.mrr)||0)*L.fMrr*c.m.mult+(Number(d.os)||0)*L.fOs*c.o.mult,L}}
+  const payMonth=m=>{let x=m;for(let i=0;i<2;i++){const [y,mm]=x.split('-').map(Number),d=new Date(y,mm,1);x=d.getFullYear()+'-'+pad(d.getMonth()+1)}return monthName(x)};
+  function partCard(title,p){const pctBar=Math.min(100,p.att*100);return '<article class="card form-card"><div class="kpi-head"><div class="panel-title">'+title+'</div><span class="badge '+(p.mult>=1.1?'':p.mult>0?'warn':'risk')+'">multiplicador '+num(p.mult,2)+'</span></div>'
+    +'<div class="cm-grid"><div><span>Realizado</span><strong>'+brl(p.real)+'</strong></div><div><span>Meta</span><strong>'+brl(p.goal)+'</strong></div><div><span>Atingimento</span><strong>'+pctf(p.att)+'</strong></div><div><span>Fator do nível</span><strong>'+pctf(p.f)+'</strong></div></div>'
+    +'<div class="progress" style="margin:12px 0"><i style="width:'+pctBar+'%"></i></div>'
+    +'<div class="cm-calc">'+brl(p.real)+' × '+pctf(p.f)+' = <b>'+brl(p.gross)+'</b> bruta × '+num(p.mult,2)+' = <b class="cm-final">'+brl(p.final)+'</b></div>'
+    +(p.hint?'<div class="cm-hint">Faltam <b>'+brl(p.hint.need)+'</b> para '+pctf(p.hint.at)+' da meta (multiplicador '+num(p.hint.mult,2)+'): a premiação iria para <b>'+brl(p.hint.final)+'</b>.</div>':'<div class="cm-hint ok">Faixa máxima atingida.</div>')+'</article>'}
+  function renderCommission(){if(!S.me||!$('cmExec'))return;const names=isMaster()?executives.map(e=>e.name):executives.some(e=>e.name===myName())?[myName()]:[];
+    let cur=$('cmExec').value;if(!names.includes(cur))cur=names.includes(myName())?myName():names[0]||'';$('cmExec').innerHTML=opts(names,cur);$('cmExec').disabled=!isMaster();$('cmMonth').textContent=monthName(firebaseMonth);
+    const e=executives.find(x=>x.name===cur);
+    if(!e){$('cmBody').innerHTML='<div class="card empty-state"><strong>Sem comissão para mostrar</strong>'+(isGestor()?'A comissão de cada executivo aparece só para ele e para o master.':'Você não está no funil de '+esc(monthName(firebaseMonth))+'.')+'</div>';$('cmTeam').innerHTML='';return}
+    const c=calcExec(e);const houses=S.deals.filter(d=>d.exec===e.name&&d.stage==='ganho'&&monthOf(d.signedDate)===firebaseMonth).sort((a,b)=>String(a.signedDate).localeCompare(String(b.signedDate)));
+    const hm=houses.reduce((s,d)=>s+(Number(d.mrr)||0),0),ho=houses.reduce((s,d)=>s+(Number(d.os)||0),0);
+    $('cmBody').innerHTML='<div class="cm-hero card"><div><div class="eyebrow">Premiação estimada · '+esc(monthName(firebaseMonth))+'</div><div class="cm-total">'+brl(c.total)+'</div><div class="panel-sub">'+esc(e.name)+' · Nível '+esc(e.level||1)+' · MRR '+brl(c.m.final)+' + One-Shot '+brl(c.o.final)+'</div></div><div class="cm-note">Pela política, a receita é apurada nos 30 dias de operação do mês seguinte à implantação; validação no mês seguinte e pagamento previsto para <b>'+esc(payMonth(firebaseMonth))+'</b>. Valor sujeito à validação da coordenação.</div></div>'
+      +'<div class="grid two-grid" style="margin-top:16px">'+partCard('MRR',c.m)+partCard('One-Shot',c.o)+'</div>'
+      +'<article class="card table-card" style="margin-top:16px"><div class="table-head"><div><div class="panel-title">Comissão por casa fechada</div><div class="panel-sub">Casas em “Contrato assinado” neste mês. Fator do nível × valor da casa × multiplicador atual do mês.</div></div><span class="badge">'+houses.length+' casa(s)</span></div><div class="table-wrap"><table><thead><tr><th>Casa</th><th>Assinada em</th><th>MRR</th><th>Comissão MRR</th><th>One-Shot</th><th>Comissão OS</th><th>Total estimado</th></tr></thead><tbody>'
+      +(houses.length?houses.map(d=>{const cm=(Number(d.mrr)||0)*c.L.fMrr*c.m.mult,co=(Number(d.os)||0)*c.L.fOs*c.o.mult;return '<tr><td><strong>'+esc(d.house)+'</strong><br><small>'+esc(d.segment||'')+'</small></td><td>'+fmtDateLong(d.signedDate)+'</td><td>'+brl(d.mrr)+'</td><td>'+brl(cm)+'<br><small>'+pctf(c.L.fMrr)+' × '+num(c.m.mult,2)+'</small></td><td>'+brl(d.os)+'</td><td>'+brl(co)+'<br><small>'+pctf(c.L.fOs)+' × '+num(c.o.mult,2)+'</small></td><td><strong>'+brl(cm+co)+'</strong></td></tr>'}).join('')+'<tr class="total-row"><td><strong>Total das casas</strong></td><td></td><td><strong>'+brl(hm)+'</strong></td><td></td><td><strong>'+brl(ho)+'</strong></td><td></td><td><strong>'+brl(hm*c.L.fMrr*c.m.mult+ho*c.L.fOs*c.o.mult)+'</strong></td></tr>':'<tr><td colspan="7" class="operation-empty"><strong>Nenhuma casa assinada neste mês</strong>Ao mover uma casa para “Contrato assinado”, a comissão dela aparece aqui.</td></tr>')
+      +'</tbody></table></div>'+((Math.abs(hm-c.m.real)>1||Math.abs(ho-c.o.real)>1)&&houses.length?'<div class="hint" style="padding:12px 18px;font-size:10px">Atenção: a soma das casas ('+brl(hm)+' MRR · '+brl(ho)+' OS) é diferente do realizado lançado em Meus resultados ('+brl(c.m.real)+' · '+brl(c.o.real)+'). A premiação do mês usa o realizado lançado.</div>':'')+'</article>'
+      +'<div class="hint" style="margin-top:10px;font-size:10px">Regra de rebate: ainda não configurada.</div>';
+    if(isMaster()){const rows=executives.map(x=>({e:x,c:calcExec(x)}));const tot=rows.reduce((s,r)=>s+r.c.total,0);
+      $('cmTeam').innerHTML='<div class="section-head"><div><h2>Comissão do time · '+esc(monthName(firebaseMonth))+'</h2><p>Só você vê esta tabela. Cada executivo vê apenas a própria comissão.</p></div><span class="badge">'+brl(tot)+' no total</span></div><div class="card table-card"><div class="table-wrap"><table><thead><tr><th>Executivo</th><th>Nível</th><th>MRR realizado / meta</th><th>Ating. MRR</th><th>Mult.</th><th>Premiação MRR</th><th>OS realizado / meta</th><th>Ating. OS</th><th>Mult.</th><th>Premiação OS</th><th>Total</th></tr></thead><tbody>'
+        +rows.map(({e:x,c:k})=>'<tr><td><strong>'+esc(x.name)+'</strong></td><td>'+esc(x.level||1)+'</td><td>'+brl(k.m.real)+' / '+brl(k.m.goal)+'</td><td>'+pctf(k.m.att)+'</td><td>'+num(k.m.mult,2)+'</td><td>'+brl(k.m.final)+'</td><td>'+brl(k.o.real)+' / '+brl(k.o.goal)+'</td><td>'+pctf(k.o.att)+'</td><td>'+num(k.o.mult,2)+'</td><td>'+brl(k.o.final)+'</td><td><strong>'+brl(k.total)+'</strong></td></tr>').join('')+'<tr class="total-row"><td colspan="10"><strong>Total do time</strong></td><td><strong>'+brl(tot)+'</strong></td></tr></tbody></table></div></div>'}else $('cmTeam').innerHTML=''}
+  function coordAccel(count){let a=0;S.coord.acc.forEach(([min,v])=>{if(count>=min)a=v});return a}
+  function hitGoal(e){const c=S.coord.criterion;if(c==='ambos')return (+e.mrr||0)>=(+e.mrrGoal||0)&&(+e.os||0)>=(+e.osGoal||0);if(c==='mrr')return (+e.mrr||0)>=(+e.mrrGoal||0);return (+e.mrr||0)+(+e.os||0)>=(+e.mrrGoal||0)+(+e.osGoal||0)}
+  function inTransition(){const a=S.coord.admission;if(!a)return false;const d=parseISO(a);let first=new Date(d.getFullYear(),d.getMonth()+(d.getDate()>1?1:0),1);const end=new Date(first.getFullYear(),first.getMonth()+3,1);const cur=parseISO(firebaseMonth+'-01');return cur>=first&&cur<end}
+  function calcCoord(){const C=S.coord,tm=executives.reduce((s,e)=>s+(+e.mrr||0),0),to=executives.reduce((s,e)=>s+(+e.os||0),0),gm=Number(teamGoals.mrr)||0,go=Number(teamGoals.os)||0;
+    const hits=executives.filter(hitGoal),acc=coordAccel(hits.length),am=gm?tm/gm:0,ao=go?to/go:0,svm=C.sva*C.wMrr,svo=C.sva*C.wOs,bm=svm*am,bo=svo*ao,fm=bm*(1+acc),fo=bo*(1+acc);let total=fm+fo,guarantee=false;
+    if(inTransition()&&total<C.sva*.5){total=C.sva*.5;guarantee=true}const step=S.coord.acc.find(([min,v])=>min>hits.length&&v>acc)||null;return{tm,to,gm,go,am,ao,svm,svo,bm,bo,fm,fo,acc,hits,total,guarantee,step}}
+  function renderCoord(){if(!isMaster()||!$('ccBody'))return;const C=S.coord,k=calcCoord();
+    $('ccSva').value=C.sva;$('ccWm').value=Math.round(C.wMrr*100);$('ccCrit').value=C.criterion;$('ccAdm').value=C.admission||'';
+    const near=executives.filter(e=>!hitGoal(e)).map(e=>{const need=C.criterion==='mrr'?(e.mrrGoal-e.mrr):C.criterion==='ambos'?Math.max(0,e.mrrGoal-e.mrr)+Math.max(0,e.osGoal-e.os):(e.mrrGoal+e.osGoal)-(e.mrr+e.os);return{n:e.name,need}}).sort((a,b)=>a.need-b.need).slice(0,4);
+    const gain=k.step?(k.bm+k.bo)*(k.step[1]-k.acc):0;
+    if(!C.sva){$('ccBody').innerHTML='<div class="card empty-state"><strong>Informe o seu Salário Variável Alvo acima e clique em “Salvar configuração”</strong>Ele fica guardado numa área do Firebase que só você lê, e não aparece no código do site.</div>';return}
+    $('ccBody').innerHTML='<div class="cm-hero card"><div><div class="eyebrow">Sua premiação estimada · '+esc(monthName(firebaseMonth))+'</div><div class="cm-total">'+brl(k.total)+'</div><div class="panel-sub">SVA '+brl(C.sva)+' · acelerador '+(k.acc>=0?'+':'')+pctf(k.acc)+' com '+k.hits.length+' executivo(s) na meta'+(k.guarantee?' · garantia de 50% do SVA (período de transição)':'')+'</div></div><div class="cm-note">Visível só para você. Base = SVA do componente × % de atingimento da meta do time; acelerador/deflator pela quantidade de executivos com 100% ou mais da meta.</div></div>'
+      +'<article class="card table-card" style="margin-top:16px"><div class="table-wrap"><table><thead><tr><th>Componente</th><th>SVA</th><th>Meta do time</th><th>Real</th><th>% Atingimento</th><th>Premiação base</th><th>Acelerador</th><th>Premiação final</th></tr></thead><tbody>'
+      +'<tr><td><strong>Outbound MRR</strong></td><td>'+brl(k.svm)+'</td><td>'+brl(k.gm)+'</td><td>'+brl(k.tm)+'</td><td>'+pctf(k.am)+'</td><td>'+brl(k.bm)+'</td><td>'+(k.acc>=0?'+':'')+pctf(k.acc)+'</td><td><strong>'+brl(k.fm)+'</strong></td></tr>'
+      +'<tr><td><strong>Outbound One-Shot</strong></td><td>'+brl(k.svo)+'</td><td>'+brl(k.go)+'</td><td>'+brl(k.to)+'</td><td>'+pctf(k.ao)+'</td><td>'+brl(k.bo)+'</td><td>'+(k.acc>=0?'+':'')+pctf(k.acc)+'</td><td><strong>'+brl(k.fo)+'</strong></td></tr>'
+      +'<tr class="total-row"><td><strong>Total</strong></td><td>'+brl(C.sva)+'</td><td colspan="5"></td><td><strong>'+brl(k.total)+'</strong></td></tr></tbody></table></div></article>'
+      +'<div class="grid two-grid" style="margin-top:16px"><article class="card panel"><div class="panel-title">Executivos na meta ('+k.hits.length+')</div><div class="panel-sub">Critério: '+({total:'meta total (MRR + One-Shot)',ambos:'MRR e One-Shot, cada um ≥ 100%',mrr:'só MRR'}[C.criterion])+'</div><div style="margin-top:10px">'+(k.hits.map(e=>'<span class="chip ok">'+esc(e.name)+'</span>').join('')||'<span class="panel-sub">Ninguém na meta ainda.</span>')+'</div></article>'
+      +'<article class="card panel"><div class="panel-title">Próximo degrau do acelerador</div><div class="panel-sub">'+(k.step?'Com mais '+(k.step[0]-k.hits.length)+' executivo(s) na meta ('+k.step[0]+' no total), o fator vai de '+(k.acc>=0?'+':'')+pctf(k.acc)+' para '+(k.step[1]>=0?'+':'')+pctf(k.step[1])+' (≈ '+brl(gain)+' a mais na sua premiação). Mais perto da meta:':'Acelerador já no máximo.')+'</div><div style="margin-top:10px">'+near.map(x=>'<div class="cm-near"><span>'+esc(x.n)+'</span><b>faltam '+brl(x.need)+'</b></div>').join('')+'</div></article></div>'}
+  async function saveCoord(){S.coord.sva=Math.max(0,Number($('ccSva').value)||0);const w=Math.min(100,Math.max(0,Number($('ccWm').value)||0))/100;S.coord.wMrr=w;S.coord.wOs=Math.round((1-w)*100)/100;S.coord.criterion=$('ccCrit').value;S.coord.admission=$('ccAdm').value;
+    const ok=await dbSet('sq3_private',Object.assign({id:'coordinator',updatedAt:new Date().toISOString()},S.coord));notify(ok?'Configuração salva (só você vê)':'Salva neste navegador');renderCoord()}
+  function renderCommPolicy(){if(!isMaster()||!$('adComm'))return;const L=S.comm.levels;
+    $('adComm').innerHTML='<div class="table-wrap"><table><thead><tr><th>Nível</th><th>Meta MRR</th><th>Meta One-Shot</th><th>Fator MRR (%)</th><th>Fator One-Shot (%)</th></tr></thead><tbody>'+Object.keys(L).map(n=>'<tr><td><strong>'+n+'</strong></td><td><input class="inline-input" data-cl="'+n+'|mrr" type="number" value="'+L[n].mrr+'"></td><td><input class="inline-input" data-cl="'+n+'|os" type="number" value="'+L[n].os+'"></td><td><input class="inline-input" data-cl="'+n+'|fMrr" type="number" step="0.5" value="'+Math.round(L[n].fMrr*1000)/10+'"></td><td><input class="inline-input" data-cl="'+n+'|fOs" type="number" step="0.5" value="'+Math.round(L[n].fOs*1000)/10+'"></td></tr>').join('')+'</tbody></table></div>'
+      +'<div class="panel-sub" style="padding:14px 18px 6px">Multiplicador por faixa de atingimento (a partir de X%, multiplicador Y)</div><div class="table-wrap"><table><thead><tr><th>A partir de (%)</th>'+S.comm.tiers.map((t,i)=>'<th><input class="inline-input" data-ct="'+i+'|0" type="number" value="'+Math.round(t[0]*100)+'"></th>').join('')+'</tr></thead><tbody><tr><td><strong>Multiplicador</strong></td>'+S.comm.tiers.map((t,i)=>'<td><input class="inline-input" data-ct="'+i+'|1" type="number" step="0.05" value="'+t[1]+'"></td>').join('')+'</tr></tbody></table></div>'}
+  async function saveCommPolicy(){document.querySelectorAll('[data-cl]').forEach(i=>{const[n,k]=i.dataset.cl.split('|');const v=Number(i.value)||0;S.comm.levels[n][k]=k.startsWith('f')?v/100:v});document.querySelectorAll('[data-ct]').forEach(i=>{const[t,k]=i.dataset.ct.split('|').map(Number);S.comm.tiers[t][k]=k===0?(Number(i.value)||0)/100:Number(i.value)||0});S.comm.tiers.sort((a,b)=>a[0]-b[0]);
+    Object.keys(S.comm.levels).forEach(n=>{levelGoals[n]={mrr:S.comm.levels[n].mrr,os:S.comm.levels[n].os}});
+    const ok=await dbSet('sq3_config',Object.assign({id:'commission',updatedAt:new Date().toISOString(),by:myName()},S.comm));audit('Política de premiação editada','níveis e multiplicadores');notify(ok?'Política salva':'Salva neste navegador');renderAll()}
+  async function loadCommission(){const db=await waitFor('_db');if(!db)return;const c=await db.get('sq3_config','commission');if(c&&!c.__error&&c.levels&&c.tiers){S.comm.levels=c.levels;S.comm.tiers=c.tiers;Object.keys(c.levels).forEach(n=>{levelGoals[n]={mrr:c.levels[n].mrr,os:c.levels[n].os}})}
+    if(isMaster()){const p=await db.get('sq3_private','coordinator');if(p&&!p.__error)Object.assign(S.coord,p)}renderAll()}
+
   /* ---------- Orquestração ---------- */
-  function renderAll(){if(!S.me)return;[renderResults,renderRoutine,renderDeals,renderReview,renderTeam,renderDecisions,renderAdmin,renderBacklog,renderPipelineForecast,setBanner].forEach(fn=>{try{fn()}catch(e){console.error(e)}})}
+  function renderAll(){if(!S.me)return;[renderCommission,renderCoord,renderCommPolicy,renderResults,renderRoutine,renderDeals,renderReview,renderTeam,renderDecisions,renderAdmin,renderBacklog,renderPipelineForecast,setBanner].forEach(fn=>{try{fn()}catch(e){console.error(e)}})}
   function init(){buildRoutineFields();$('segList').innerHTML=L.segments.map(s=>'<option value="'+esc(s)+'">').join('');
     ['saveOperation','saveActions','addHouse','addCuration'].forEach(id=>$(id)&&$(id).classList.add('gestor-only'));document.querySelector('.nav-item[data-view="editor"]').classList.add('gestor-only');
     document.body.classList.add('locked');setLoginMode('login');
@@ -1274,10 +1365,10 @@
     document.querySelectorAll('[data-period]').forEach(b=>b.addEventListener('click',()=>renderHistory()));
     $('weeklyResultRows').addEventListener('input',()=>{clearTimeout(init.h);init.h=setTimeout(renderHistory,400)});
     $('exportBtn').addEventListener('click',exportAll);
-    const periodBar=document.querySelector('.content > .period-bar'),hidePeriod=['results','routine','deals','review','team','backlog','decisions','admin'];document.querySelectorAll('[data-view],[data-jump]').forEach(b=>b.addEventListener('click',()=>{periodBar.style.display=hidePeriod.includes(b.dataset.view||b.dataset.jump)?'none':''}));
+    const periodBar=document.querySelector('.content > .period-bar'),hidePeriod=['commission','coordcomm','results','routine','deals','review','team','backlog','decisions','admin'];document.querySelectorAll('[data-view],[data-jump]').forEach(b=>b.addEventListener('click',()=>{periodBar.style.display=hidePeriod.includes(b.dataset.view||b.dataset.jump)?'none':''}));
     window.sq3MonthHooks=(window.sq3MonthHooks||[]).concat([()=>{if(!S.me)return;S.results={};loadResults();reloadRoutine();renderHistory();renderAll()}]);
     const origSave=window.saveFirebaseData;window.saveFirebaseData=async function(){const ok=await origSave.apply(this,arguments);if(ok&&isGestor()){for(const e of executives){const cur=S.results[e.name];if(!cur||JSON.stringify(normRes(cur))!==JSON.stringify(normRes(e)))await persistResult(e)}}return ok};
-    $('rsExec').addEventListener('change',renderResults);$('rsSave').addEventListener('click',saveResults);
+    $('rsExec').addEventListener('change',renderResults);$('cmExec').addEventListener('change',renderCommission);$('ccSave').addEventListener('click',saveCoord);$('adSaveComm').addEventListener('click',saveCommPolicy);$('rsSave').addEventListener('click',saveResults);
     waitFor('_auth').then(a=>{if(a)a.onChange(onAuthUser);else showLogin('login','', 'Não foi possível carregar o login. Recarregue a página.')})}
   init();
 })();
