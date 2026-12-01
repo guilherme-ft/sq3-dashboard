@@ -169,6 +169,34 @@
     .refl-grid{grid-template-columns:repeat(2,1fr);margin-top:14px}.refl{padding:16px}.refl h5{margin:12px 0 4px;font-size:8px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.refl p{margin:0;font-size:10px;line-height:1.6;white-space:pre-wrap}.refl.missing{background:#FFFCF2;border-color:#F5D789}
     .role-pill{display:inline-flex;padding:4px 8px;border-radius:999px;font-size:8px;font-weight:900;background:var(--soft);color:var(--royal)}.role-pill.master{background:var(--deep);color:#fff}.role-pill.inativo{background:#F2F2F2;color:#7A7A7A}
     .list-editor{grid-template-columns:repeat(3,1fr)}
+    .org-toolbar{align-items:flex-end}.org-zoom{display:flex;align-items:center;gap:6px}.org-zoom span{font-size:10px;font-weight:900;min-width:40px;text-align:center}
+    .org-editbar{display:none;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;margin-bottom:12px;border-radius:14px;background:var(--soft);color:var(--deep);font-size:10px;font-weight:700}
+    .org-canvas{overflow:auto;border-radius:22px;border:1px solid var(--line);background-color:#FBFCFE;background-image:radial-gradient(#D5DDE8 1px,transparent 1px);background-size:18px 18px;padding:26px;min-height:420px}
+    .org-inner{transform-origin:top left;display:grid;gap:22px;width:max-content;min-width:100%}
+    .org-row{display:grid;grid-template-columns:230px auto;gap:30px;align-items:start}
+    .org-area{position:relative;background:#fff;border-radius:16px;border:1px solid var(--line);border-top:5px solid var(--c);padding:14px 14px 12px;box-shadow:0 8px 22px rgba(0,20,95,.06)}
+    .org-area:after{content:"";position:absolute;right:-30px;top:30px;width:30px;border-top:2px solid var(--c)}
+    .org-area-head{display:flex;align-items:center;gap:8px}.org-area-head strong{font-size:13px;flex:1}.org-dot{width:10px;height:10px;border-radius:50%;background:var(--c)}
+    .org-collapse{width:24px;height:24px;border-radius:7px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:900;color:var(--text)}
+    .org-area p,.org-topic p{margin:6px 0 0;font-size:9px;color:var(--text);line-height:1.45}.org-area small{display:block;margin-top:8px;font-size:8px;color:var(--muted);font-weight:800}
+    .org-topics{position:relative;display:grid;gap:14px;padding-left:0}
+    .org-topics:before{content:"";position:absolute;left:-15px;top:30px;bottom:30px;border-left:2px solid var(--c)}
+    .org-topic-row{position:relative;display:grid;grid-template-columns:220px auto;gap:30px;align-items:start}
+    .org-topic-row:before{content:"";position:absolute;left:-15px;top:30px;width:15px;border-top:2px solid var(--c)}
+    .org-topic{position:relative;background:#fff;border-radius:14px;border:1px solid var(--line);border-left:4px solid var(--c);padding:12px}
+    .org-topic:after{content:"";position:absolute;right:-30px;top:28px;width:30px;border-top:2px dashed var(--c)}
+    .org-topic strong{font-size:11px}.org-topic.hit{box-shadow:0 0 0 3px var(--c)}
+    .org-kw{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}.org-kw span{font-size:8px;font-weight:800;padding:3px 6px;border-radius:6px;background:#F2F4F7;color:var(--text)}
+    .org-people{display:flex;flex-wrap:wrap;gap:10px;max-width:760px}
+    .org-person{position:relative;display:grid;grid-template-columns:auto auto 1fr;gap:9px;align-items:start;background:#fff;border-radius:14px;border:1px solid var(--line);padding:11px 12px;min-width:220px;max-width:260px;box-shadow:0 6px 16px rgba(0,20,95,.05)}
+    .org-person.empty{display:block;min-width:200px;color:var(--muted);font-size:10px;border-style:dashed;box-shadow:none;background:transparent}
+    .org-order{font-size:8px;font-weight:900;color:var(--muted);padding-top:9px}.org-person .avatar{width:32px;height:32px;font-size:10px}
+    .org-pinfo strong{display:block;font-size:11px}.org-pinfo>span{display:block;font-size:9px;color:var(--muted);font-weight:800}.org-pinfo em{display:block;margin-top:5px;font-size:9px;color:var(--text);font-style:normal;line-height:1.4}
+    .org-contacts{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.org-chip{border:1px solid var(--line);background:#F7F9FC;border-radius:7px;padding:3px 6px;font-size:8px;font-weight:800;font-family:inherit;color:var(--royal);cursor:pointer;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .org-tools{display:flex;flex-wrap:wrap;gap:4px;margin-top:9px;grid-column:1/-1}.org-tools button{border:1px solid var(--line);background:#fff;border-radius:7px;padding:3px 7px;font-size:9px;font-weight:900;line-height:1.2;font-family:inherit;color:var(--text);cursor:pointer}.org-tools button:hover{border-color:var(--royal);color:var(--royal)}
+    .org-add{border:2px dashed var(--line);background:transparent;border-radius:12px;padding:10px 14px;font-size:10px;font-weight:900;font-family:inherit;color:var(--muted);cursor:pointer;width:max-content}.org-add:hover{border-color:var(--royal);color:var(--royal)}
+    .org-add-area{margin-top:6px}.dim{opacity:.3}
+    @media(max-width:760px){.org-row,.org-topic-row{grid-template-columns:1fr;gap:12px}.org-area:after,.org-topic:after,.org-topics:before,.org-topic-row:before{display:none}.org-canvas{padding:14px}}
     .cm-hero{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:center;padding:22px;background:linear-gradient(128deg,var(--deep),var(--royal));color:#fff;border:0}.cm-hero .eyebrow{color:var(--pool)}.cm-hero .panel-sub{color:rgba(255,255,255,.75)}
     .cm-total{font-size:40px;font-weight:900;letter-spacing:-.04em;margin:4px 0}.cm-note{font-size:10px;line-height:1.6;color:rgba(255,255,255,.85);padding:14px;border-radius:14px;background:rgba(255,255,255,.08)}
     .cm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.cm-grid span{display:block;font-size:8px;font-weight:900;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}.cm-grid strong{font-size:13px}
@@ -209,6 +237,8 @@
       <button class="nav-item master-only" data-view="coordcomm"><span class="nav-icon">★</span>Comissão da coordenação</button>
       <button class="nav-item master-only" data-view="admin"><span class="nav-icon">⚿</span>Equipe e acessos</button>
     </nav>
+    <div class="nav-label">Apoio</div>
+    <nav class="nav"><button class="nav-item" data-view="org"><span class="nav-icon">?</span>Com quem eu resolvo?</button></nav>
     <div class="nav-label">Inteligência</div>
     <nav class="nav">
       <button class="nav-item" data-view="decisions"><span class="nav-icon">◈</span>Resumo semanal e decisões</button>
@@ -298,6 +328,17 @@
         <div class="section-head" style="margin-top:0"><div><h2>Meus resultados do mês</h2><p>Você lança e corrige os seus números. As metas são definidas pela coordenação e ficam travadas.</p></div><button class="primary-btn" id="rsSave">Salvar meus resultados</button></div>
         <div class="card filter-bar"><div class="field"><label for="rsExec">Executivo</label><select id="rsExec"></select></div><div class="field"><label>Mês</label><div style="height:38px;display:flex;align-items:center;font-size:12px;font-weight:900" id="rsMonth">—</div></div><div class="hint" style="font-size:10px;align-self:center">Para lançar outro mês, troque o mês no topo da página.</div></div>
         <div id="rsBody"></div>
+      </section>
+      <section class="view" id="org">
+        <div class="data-banner" data-banner></div>
+        <div class="section-head" style="margin-top:0"><div><h2>Com quem eu resolvo?</h2><p>Encontre a área, o assunto e quem acionar, na ordem certa. Clique no contato para copiar.</p></div><button class="primary-btn" id="orgEditToggle">Modo edição</button></div>
+        <div class="card filter-bar org-toolbar">
+          <div class="field grow"><label for="orgSearch">Qual é o problema?</label><input id="orgSearch" type="search" placeholder="Ex.: repasse, nota fiscal, maquininha, desconto..."></div>
+          <div class="org-zoom"><button class="icon-btn" id="orgZoomOut" aria-label="Diminuir">−</button><span id="orgZoomLbl">100%</span><button class="icon-btn" id="orgZoomIn" aria-label="Aumentar">+</button><button class="icon-btn" id="orgExpand">Recolher / expandir tudo</button></div>
+        </div>
+        <div class="org-editbar" id="orgEditBar"><span>Modo edição: use os botões em cada cartão para incluir, editar, reordenar ou remover. A ordem das pessoas é a ordem de acionamento.</span><div style="display:flex;gap:8px"><button class="icon-btn" id="orgUndo">Desfazer</button><button class="primary-btn" id="orgSave">Salvar alterações</button></div></div>
+        <div class="hint" id="orgMeta" style="font-size:10px;margin:0 0 10px"></div>
+        <div class="org-canvas" id="orgCanvas"></div>
       </section>
       <section class="view" id="commission">
         <div class="data-banner" data-banner></div>
@@ -544,6 +585,12 @@
   <div class="modal-foot"><span></span><button class="primary-btn" id="credCopy">Copiar mensagem</button></div>
 </div></div>
 
+<div class="modal" id="orgModal" role="dialog" aria-modal="true" aria-labelledby="omgTitle"><div class="modal-box" style="max-width:560px">
+  <div class="modal-head"><div><div class="eyebrow">Com quem eu resolvo?</div><div class="page-title" id="omgTitle" style="font-size:18px"></div></div><button class="icon-btn" data-close="orgModal">Fechar</button></div>
+  <div class="modal-body"><div class="form-grid" style="grid-template-columns:1fr" id="omgBody"></div><div class="form-error" id="omgError"></div></div>
+  <div class="modal-foot"><span></span><div style="display:flex;gap:8px"><button class="icon-btn" data-close="orgModal">Cancelar</button><button class="primary-btn" id="omgSave">Aplicar</button></div></div>
+</div></div>
+
 <div class="modal" id="confirmModal" role="dialog" aria-modal="true"><div class="modal-box" style="max-width:460px">
   <div class="modal-body"><div class="panel-title" id="cfText" style="font-size:13px;line-height:1.5"></div></div>
   <div class="modal-foot"><span></span><div style="display:flex;gap:8px"><button class="icon-btn" id="cfNo">Cancelar</button><button class="primary-btn" id="cfYes">Confirmar</button></div></div>
@@ -605,7 +652,7 @@
   };
 </script>
 <script>
-  const labels={overview:'Resumo executivo',funnel:'1. Funil comercial',revenue:'2. Receita',forecast:'3. Forecast',operation:'4. Implantações & TPV',actions:'5. Gaps & Plano de ação',backlog:'6. Backlog do próximo mês',history:'Histórico',editor:'Editor de dados',results:'Meus resultados',commission:'Minha comissão',coordcomm:'Comissão da coordenação',routine:'Minha rotina e semana',decisions:'Resumo semanal e decisões',admin:'Equipe e acessos',deals:'Minhas negociações',review:'Pipeline review',team:'Equipe · o que está funcionando'};
+  const labels={overview:'Resumo executivo',funnel:'1. Funil comercial',revenue:'2. Receita',forecast:'3. Forecast',operation:'4. Implantações & TPV',actions:'5. Gaps & Plano de ação',backlog:'6. Backlog do próximo mês',history:'Histórico',editor:'Editor de dados',org:'Com quem eu resolvo?',results:'Meus resultados',commission:'Minha comissão',coordcomm:'Comissão da coordenação',routine:'Minha rotina e semana',decisions:'Resumo semanal e decisões',admin:'Equipe e acessos',deals:'Minhas negociações',review:'Pipeline review',team:'Equipe · o que está funcionando'};
   const levelGoals={1:{mrr:3000,os:4000},2:{mrr:5000,os:8000},3:{mrr:8500,os:12500},4:{mrr:10000,os:15000},5:{mrr:15000,os:20000}};
   const wk=(ag,re,pr,fo,co)=>({ag,re,pr,fo,co});
   const executives=[
@@ -837,7 +884,7 @@
   async function loadAll(){const db=await waitFor('_db');const cfg=db?await db.get('sq3_config','lists'):null;if(cfg&&!cfg.__error)Object.keys(DEFAULT_LISTS).forEach(k=>{if(Array.isArray(cfg[k])&&cfg[k].length)L[k]=cfg[k]});
     const since=addDays(mondayOf(todayISO()),-7*20);
     await Promise.all([loadCol('sq3_users','users'),loadCol('sq3_deals','deals',null,null,null,normalizeDeal),loadCol('sq3_rotina','routine',[['month','in',routineMonths()]]),loadCol('sq3_semana','weekly',[['weekStart','>=',since]]),isMaster()?loadCol('sq3_audit','audit',null,['at','desc'],200):Promise.resolve()]);
-    syncPending();loadCommission();renderAll()}
+    syncPending();loadCommission();loadOrg();renderAll()}
   async function reloadRoutine(){await loadCol('sq3_rotina','routine',[['month','in',routineMonths()]]);renderAll()}
   async function appendLog(deal,entry,patch){const now=new Date().toISOString();Object.assign(deal,patch||{},{updatedAt:now});deal.log=[...(deal.log||[]),entry];upsertDealLocal(deal);
     const db=await waitFor('_db');let ok=db?await db.appendLog('sq3_deals',deal.id,entry,Object.assign({},patch||{},{updatedAt:now})):false;if(!ok)ok=await dbSet('sq3_deals',deal);else clearPending('sq3_deals',deal.id);setBanner();return ok}
@@ -1323,8 +1370,68 @@
   async function loadCommission(){const db=await waitFor('_db');if(!db)return;const c=await db.get('sq3_config','commission');if(c&&!c.__error&&c.levels&&c.tiers){S.comm.levels=c.levels;S.comm.tiers=c.tiers;Object.keys(c.levels).forEach(n=>{levelGoals[n]={mrr:c.levels[n].mrr,os:c.levels[n].os}})}
     if(isMaster()){const p=await db.get('sq3_private','coordinator');if(p&&!p.__error)Object.assign(S.coord,p)}renderAll()}
 
+  /* ---------- Com quem eu resolvo? (organograma de apoio) ---------- */
+  const ORG_COLORS=[['#0050C3','Azul'],['#00A878','Verde'],['#7B4FD6','Roxo'],['#E07A1F','Laranja'],['#DC4C64','Vermelho'],['#0E9FB3','Turquesa'],['#C9A100','Amarelo'],['#5B6B7D','Cinza']];
+  const oid=()=>Math.random().toString(36).slice(2,9);
+  const T=(name,desc,keywords,people)=>({id:oid(),name,desc:desc||'',keywords:keywords||'',people:(people||[]).map(p=>Object.assign({id:oid(),name:'',role:'',email:'',slack:'',phone:'',note:''},p))});
+  function orgTemplate(){return{areas:[
+    {id:oid(),name:'Financeiro',color:'#00A878',desc:'Dinheiro do cliente e da Zig',topics:[T('Repasse','Dúvidas sobre valores repassados, prazos e divergências de repasse','repasse, split, d+1, recebíveis, antecipação',[{name:'Fabiana Sarro',role:'Gerente'},{name:'Juliana',role:'Coordenadora'}]),T('Faturamento e cobrança','Boletos, mensalidade, inadimplência','fatura, boleto, mensalidade, cobrança'),T('Notas fiscais','Emissão e correção de NF','nf, nota fiscal')]},
+    {id:oid(),name:'Implantação',color:'#0050C3',desc:'Do contrato assinado até a casa operando',topics:[T('Agendamento da implantação','Data de instalação e treinamento','agenda, instalação, go-live'),T('Treinamento da equipe da casa','Capacitação de garçons e caixa','treinamento')]},
+    {id:oid(),name:'Suporte técnico',color:'#0E9FB3',desc:'Equipamentos e sistema',topics:[T('Equipamentos / maquininhas','Defeito, troca e reposição','pos, maquininha, totem, defeito'),T('Sistema','Erros no sistema, acessos e configurações','bug, erro, acesso, login')]},
+    {id:oid(),name:'Logística',color:'#E07A1F',desc:'Envio e retirada de equipamentos',topics:[T('Envio de equipamentos','Prazos e rastreio de entrega','envio, entrega, frete')]},
+    {id:oid(),name:'Comercial / Pricing',color:'#7B4FD6',desc:'Condições fora da tabela',topics:[T('Aprovação de condição especial','Desconto, taxa diferenciada, isenção','desconto, taxa, aprovação, pricing'),T('Contratos e jurídico','Cláusulas, minuta e assinatura','contrato, jurídico, cláusula')]},
+    {id:oid(),name:'Customer Success',color:'#C9A100',desc:'Relacionamento depois da implantação',topics:[T('Pós-venda e retenção','Cliente insatisfeito ou pedindo cancelamento','cs, cancelamento, churn, pós-venda')]},
+    {id:oid(),name:'Pessoas (RH)',color:'#DC4C64',desc:'Assuntos do executivo',topics:[T('Premiação e comissão','Dúvidas sobre cálculo e pagamento da premiação','comissão, premiação, pagamento'),T('Benefícios e folha','Vale, plano de saúde, holerite','holerite, benefício, férias')]}
+  ]}}
+  S.org=null;S.orgEdit=false;S.orgDirty=false;S.orgUndo=[];S.orgQ='';S.orgCollapsed=new Set();S.orgZoom=1;S.orgModal=null;
+  async function loadOrg(){const db=await waitFor('_db');const d=db?await db.get('sq3_config','orgchart'):null;S.org=d&&!d.__error&&Array.isArray(d.areas)?{areas:d.areas,updatedAt:d.updatedAt,by:d.by}:orgTemplate();S.orgFromTemplate=!(d&&!d.__error&&Array.isArray(d.areas));renderOrg()}
+  function orgSnapshot(){S.orgUndo.push(JSON.stringify(S.org.areas));if(S.orgUndo.length>40)S.orgUndo.shift();S.orgDirty=true}
+  const orgFind=(id)=>{for(const a of S.org.areas){if(a.id===id)return{type:'area',node:a,list:S.org.areas};for(const t of a.topics){if(t.id===id)return{type:'topic',node:t,list:a.topics,area:a};for(const p of t.people)if(p.id===id)return{type:'person',node:p,list:t.people,topic:t,area:a}}}return null};
+  const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  function orgMatch(q,...fields){if(!q)return true;const n=norm(q);return fields.some(f=>norm(f).includes(n))}
+  function personCard(p,i,area,dim){const ini=(p.name||'?').split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase();
+    return '<div class="org-person'+(dim?' dim':'')+'" data-org-id="'+esc(p.id)+'"><div class="org-order" title="Ordem de acionamento">'+(i+1)+'º</div><span class="avatar" style="background:'+esc(area.color)+'22;color:'+esc(area.color)+'">'+esc(ini)+'</span><div class="org-pinfo"><strong>'+esc(p.name||'Responsável a definir')+'</strong><span>'+esc(p.role||'')+'</span>'
+      +(p.email||p.slack||p.phone?'<div class="org-contacts">'+(p.email?'<button class="org-chip" data-copy="'+esc(p.email)+'" title="Copiar e-mail">✉ '+esc(p.email)+'</button>':'')+(p.slack?'<button class="org-chip" data-copy="'+esc(p.slack)+'" title="Copiar">Slack '+esc(p.slack)+'</button>':'')+(p.phone?'<button class="org-chip" data-copy="'+esc(p.phone)+'" title="Copiar">☎ '+esc(p.phone)+'</button>':'')+'</div>':'')
+      +(p.note?'<em>'+esc(p.note)+'</em>':'')+'</div>'
+      +(S.orgEdit?'<div class="org-tools"><button data-org-act="edit" data-id="'+esc(p.id)+'" title="Editar">✎</button><button data-org-act="up" data-id="'+esc(p.id)+'" title="Acionar antes">←</button><button data-org-act="down" data-id="'+esc(p.id)+'" title="Acionar depois">→</button><button data-org-act="del" data-id="'+esc(p.id)+'" title="Remover">×</button></div>':'')+'</div>'}
+  function renderOrg(){if(!S.me||!$('orgCanvas')||!S.org)return;const q=S.orgQ.trim();const canEdit=isMaster();
+    $('orgEditToggle').style.display=canEdit?'':'none';$('orgEditToggle').textContent=S.orgEdit?'Sair do modo edição':'Modo edição';$('orgEditToggle').classList.toggle('primary-btn',!S.orgEdit);$('orgEditToggle').classList.toggle('icon-btn',S.orgEdit);
+    $('orgEditBar').style.display=S.orgEdit?'flex':'none';$('orgUndo').disabled=!S.orgUndo.length;$('orgSave').disabled=!S.orgDirty;$('orgSave').textContent=S.orgDirty?'Salvar alterações':'Tudo salvo';
+    $('orgMeta').textContent=S.orgFromTemplate&&!S.orgDirty?'Modelo pré-montado: ative o modo edição para preencher as pessoas e salvar.':S.org.updatedAt?'Atualizado em '+fmtDateTime(S.org.updatedAt)+(S.org.by?' por '+S.org.by:''):'';
+    let shown=0;const html=S.org.areas.map((a,ai)=>{const aHit=orgMatch(q,a.name,a.desc);const topics=a.topics.map(t=>{const tHit=aHit||orgMatch(q,t.name,t.desc,t.keywords);const people=t.people.map(p=>({p,hit:tHit||orgMatch(q,p.name,p.role,p.email,p.note)}));const any=tHit||people.some(x=>x.hit);return{t,people,any,tHit}});const anyArea=aHit||topics.some(x=>x.any);if(q&&!anyArea)return '';shown++;
+      const collapsed=S.orgCollapsed.has(a.id)&&!q;
+      return '<div class="org-row" style="--c:'+esc(a.color)+'"><div class="org-area" data-org-id="'+esc(a.id)+'"><div class="org-area-head"><span class="org-dot"></span><strong>'+esc(a.name)+'</strong><button class="org-collapse" data-org-act="collapse" data-id="'+esc(a.id)+'" title="'+(collapsed?'Expandir':'Recolher')+'">'+(collapsed?'+':'−')+'</button></div>'+(a.desc?'<p>'+esc(a.desc)+'</p>':'')+'<small>'+a.topics.length+' assunto(s) · '+a.topics.reduce((s,t)=>s+t.people.length,0)+' pessoa(s)</small>'
+        +(S.orgEdit?'<div class="org-tools"><button data-org-act="edit" data-id="'+esc(a.id)+'" title="Editar área">✎</button><button data-org-act="add-topic" data-id="'+esc(a.id)+'" title="Novo assunto">+ assunto</button><button data-org-act="up" data-id="'+esc(a.id)+'" title="Subir">↑</button><button data-org-act="down" data-id="'+esc(a.id)+'" title="Descer">↓</button><button data-org-act="del" data-id="'+esc(a.id)+'" title="Remover área">×</button></div>':'')+'</div>'
+        +(collapsed?'':'<div class="org-topics">'+topics.filter(x=>!q||x.any).map(({t,people,tHit})=>'<div class="org-topic-row"><div class="org-topic'+(q&&!tHit?' dim':'')+(q&&tHit?' hit':'')+'" data-org-id="'+esc(t.id)+'"><strong>'+esc(t.name)+'</strong>'+(t.desc?'<p>'+esc(t.desc)+'</p>':'')+(t.keywords?'<div class="org-kw">'+t.keywords.split(',').map(k=>k.trim()).filter(Boolean).slice(0,6).map(k=>'<span>'+esc(k)+'</span>').join('')+'</div>':'')
+          +(S.orgEdit?'<div class="org-tools"><button data-org-act="edit" data-id="'+esc(t.id)+'" title="Editar assunto">✎</button><button data-org-act="add-person" data-id="'+esc(t.id)+'" title="Nova pessoa">+ pessoa</button><button data-org-act="up" data-id="'+esc(t.id)+'">↑</button><button data-org-act="down" data-id="'+esc(t.id)+'">↓</button><button data-org-act="del" data-id="'+esc(t.id)+'" title="Remover assunto">×</button></div>':'')+'</div>'
+          +'<div class="org-people">'+(people.length?people.map((x,i)=>personCard(x.p,i,a,q&&!x.hit)).join(''):'<div class="org-person empty">'+(S.orgEdit?'<button class="link-btn" data-org-act="add-person" data-id="'+esc(t.id)+'">+ Adicionar responsável</button>':'Responsável a definir')+'</div>')+'</div></div>').join('')+(S.orgEdit?'<div class="org-topic-row"><button class="org-add" data-org-act="add-topic" data-id="'+esc(a.id)+'">+ Novo assunto em '+esc(a.name)+'</button></div>':'')+'</div>')+'</div>'}).join('');
+    $('orgCanvas').innerHTML='<div class="org-inner" style="transform:scale('+S.orgZoom+')">'+(html||'<div class="empty-state"><strong>Nada encontrado para “'+esc(q)+'”</strong>Tente outra palavra, como o nome da área ou do assunto.</div>')+(S.orgEdit?'<button class="org-add org-add-area" data-org-act="add-area">+ Nova área</button>':'')+'</div>';
+    $('orgZoomLbl').textContent=Math.round(S.orgZoom*100)+'%'}
+  function openOrgModal(kind,id,parentId){const f=id?orgFind(id):null,n=f?f.node:{};S.orgModal={kind,id,parentId};const fields={area:[['name','Nome da área *','Ex.: Financeiro'],['desc','Descrição curta','Ex.: Dinheiro do cliente e da Zig']],topic:[['name','Assunto *','Ex.: Repasse'],['desc','Quando procurar','Ex.: divergência de valores repassados'],['keywords','Palavras-chave (separadas por vírgula)','Ex.: repasse, split, d+1']],person:[['name','Nome *','Ex.: Fabiana Sarro'],['role','Cargo','Ex.: Gerente'],['email','E-mail','nome@zig.fun'],['slack','Slack','@fabiana'],['phone','WhatsApp / telefone','(11) 9...'],['note','Observação','Ex.: acionar depois de tentar o 1º contato; responde até 18h']]}[kind];
+    $('omgTitle').textContent=(id?'Editar ':'Adicionar ')+({area:'área',topic:'assunto',person:'pessoa'}[kind]);
+    $('omgBody').innerHTML=fields.map(([k,l,ph])=>'<div class="field"><label for="og_'+k+'">'+l+'</label><input id="og_'+k+'" placeholder="'+esc(ph)+'" value="'+esc(n[k]||'')+'"></div>').join('')+(kind==='area'?'<div class="field"><label>Cor</label><div class="chk-group">'+ORG_COLORS.map(([c,l])=>'<label class="chk"><input type="radio" name="og_color" value="'+c+'"'+((n.color||ORG_COLORS[0][0])===c?' checked':'')+'><span style="width:12px;height:12px;border-radius:4px;background:'+c+';display:inline-block"></span>'+l+'</label>').join('')+'</div></div>':'');
+    $('omgError').textContent='';openModal('orgModal');setTimeout(()=>$('og_name').focus(),50)}
+  function saveOrgModal(){const m=S.orgModal;if(!m)return;const g=k=>($('og_'+k)?$('og_'+k).value.trim():'');if(!g('name')){$('omgError').textContent='Preencha o nome.';return}orgSnapshot();
+    const data={area:{name:g('name'),desc:g('desc'),color:(document.querySelector('input[name="og_color"]:checked')||{}).value||ORG_COLORS[0][0]},topic:{name:g('name'),desc:g('desc'),keywords:g('keywords')},person:{name:g('name'),role:g('role'),email:g('email'),slack:g('slack'),phone:g('phone'),note:g('note')}}[m.kind];
+    if(m.id)Object.assign(orgFind(m.id).node,data);else if(m.kind==='area')S.org.areas.push(Object.assign({id:oid(),topics:[]},data));else{const p=orgFind(m.parentId);if(m.kind==='topic')p.node.topics.push(Object.assign({id:oid(),people:[]},data));else p.node.people.push(Object.assign({id:oid()},data))}
+    closeModal('orgModal');renderOrg()}
+  async function orgAction(act,id){if(act==='collapse'){S.orgCollapsed.has(id)?S.orgCollapsed.delete(id):S.orgCollapsed.add(id);renderOrg();return}
+    if(act==='add-area')return openOrgModal('area');if(act==='add-topic')return openOrgModal('topic',null,id);if(act==='add-person')return openOrgModal('person',null,id);
+    const f=orgFind(id);if(!f)return;if(act==='edit')return openOrgModal(f.type,id);
+    if(act==='up'||act==='down'){const i=f.list.indexOf(f.node),j=act==='up'?i-1:i+1;if(j<0||j>=f.list.length)return;orgSnapshot();[f.list[i],f.list[j]]=[f.list[j],f.list[i]];renderOrg();return}
+    if(act==='del'){const label={area:'a área',topic:'o assunto',person:'a pessoa'}[f.type];if(!(await askConfirm('Remover '+label+' “'+(f.node.name||'sem nome')+'”'+(f.type!=='person'?' e tudo que está dentro':'')+'? Dá para desfazer antes de salvar.','Remover')))return;orgSnapshot();f.list.splice(f.list.indexOf(f.node),1);renderOrg()}}
+  async function saveOrg(){const now=new Date().toISOString();const doc={id:'orgchart',areas:S.org.areas,updatedAt:now,by:myName()};const ok=await dbSet('sq3_config',doc);if(ok){S.org.updatedAt=now;S.org.by=myName();S.orgDirty=false;S.orgFromTemplate=false;audit('Com quem eu resolvo? atualizado',S.org.areas.length+' áreas · '+S.org.areas.reduce((s,a)=>s+a.topics.reduce((x,t)=>x+t.people.length,0),0)+' pessoas')}notify(ok?'Organograma salvo para todo o time':'Salvo neste navegador · sincroniza depois');renderOrg()}
+  function bindOrg(){$('orgSearch').addEventListener('input',e=>{S.orgQ=e.target.value;renderOrg()});
+    $('orgEditToggle').addEventListener('click',async()=>{if(S.orgEdit&&S.orgDirty&&!(await askConfirm('Há alterações não salvas. Sair do modo edição mesmo assim? Elas continuam na tela até você recarregar.','Sair')))return;S.orgEdit=!S.orgEdit;renderOrg()});
+    $('orgUndo').addEventListener('click',()=>{const prev=S.orgUndo.pop();if(prev){S.org.areas=JSON.parse(prev);S.orgDirty=true;renderOrg()}});
+    $('orgSave').addEventListener('click',saveOrg);$('omgSave').addEventListener('click',saveOrgModal);$('orgModal').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT')saveOrgModal()});
+    $('orgZoomIn').addEventListener('click',()=>{S.orgZoom=Math.min(1.4,Math.round((S.orgZoom+.1)*10)/10);renderOrg()});$('orgZoomOut').addEventListener('click',()=>{S.orgZoom=Math.max(.5,Math.round((S.orgZoom-.1)*10)/10);renderOrg()});
+    $('orgExpand').addEventListener('click',()=>{if(S.orgCollapsed.size)S.orgCollapsed.clear();else S.org.areas.forEach(a=>S.orgCollapsed.add(a.id));renderOrg()});
+    $('orgCanvas').addEventListener('click',async e=>{const b=e.target.closest('[data-org-act]');if(b){orgAction(b.dataset.orgAct,b.dataset.id);return}const c=e.target.closest('[data-copy]');if(c){try{await navigator.clipboard.writeText(c.dataset.copy);notify('Copiado: '+c.dataset.copy)}catch(_){notify(c.dataset.copy)}}});
+    window.addEventListener('beforeunload',e=>{if(S.orgDirty){e.preventDefault();e.returnValue=''}})}
+
   /* ---------- Orquestração ---------- */
-  function renderAll(){if(!S.me)return;[renderCommission,renderCoord,renderCommPolicy,renderResults,renderRoutine,renderDeals,renderReview,renderTeam,renderDecisions,renderAdmin,renderBacklog,renderPipelineForecast,setBanner].forEach(fn=>{try{fn()}catch(e){console.error(e)}})}
+  function renderAll(){if(!S.me)return;[renderOrg,renderCommission,renderCoord,renderCommPolicy,renderResults,renderRoutine,renderDeals,renderReview,renderTeam,renderDecisions,renderAdmin,renderBacklog,renderPipelineForecast,setBanner].forEach(fn=>{try{fn()}catch(e){console.error(e)}})}
   function init(){buildRoutineFields();$('segList').innerHTML=L.segments.map(s=>'<option value="'+esc(s)+'">').join('');
     ['saveOperation','saveActions','addHouse','addCuration'].forEach(id=>$(id)&&$(id).classList.add('gestor-only'));document.querySelector('.nav-item[data-view="editor"]').classList.add('gestor-only');
     document.body.classList.add('locked');setLoginMode('login');
@@ -1365,10 +1472,10 @@
     document.querySelectorAll('[data-period]').forEach(b=>b.addEventListener('click',()=>renderHistory()));
     $('weeklyResultRows').addEventListener('input',()=>{clearTimeout(init.h);init.h=setTimeout(renderHistory,400)});
     $('exportBtn').addEventListener('click',exportAll);
-    const periodBar=document.querySelector('.content > .period-bar'),hidePeriod=['commission','coordcomm','results','routine','deals','review','team','backlog','decisions','admin'];document.querySelectorAll('[data-view],[data-jump]').forEach(b=>b.addEventListener('click',()=>{periodBar.style.display=hidePeriod.includes(b.dataset.view||b.dataset.jump)?'none':''}));
+    const periodBar=document.querySelector('.content > .period-bar'),hidePeriod=['org','commission','coordcomm','results','routine','deals','review','team','backlog','decisions','admin'];document.querySelectorAll('[data-view],[data-jump]').forEach(b=>b.addEventListener('click',()=>{periodBar.style.display=hidePeriod.includes(b.dataset.view||b.dataset.jump)?'none':''}));
     window.sq3MonthHooks=(window.sq3MonthHooks||[]).concat([()=>{if(!S.me)return;S.results={};loadResults();reloadRoutine();renderHistory();renderAll()}]);
     const origSave=window.saveFirebaseData;window.saveFirebaseData=async function(){const ok=await origSave.apply(this,arguments);if(ok&&isGestor()){for(const e of executives){const cur=S.results[e.name];if(!cur||JSON.stringify(normRes(cur))!==JSON.stringify(normRes(e)))await persistResult(e)}}return ok};
-    $('rsExec').addEventListener('change',renderResults);$('cmExec').addEventListener('change',renderCommission);$('ccSave').addEventListener('click',saveCoord);$('adSaveComm').addEventListener('click',saveCommPolicy);$('rsSave').addEventListener('click',saveResults);
+    bindOrg();$('rsExec').addEventListener('change',renderResults);$('cmExec').addEventListener('change',renderCommission);$('ccSave').addEventListener('click',saveCoord);$('adSaveComm').addEventListener('click',saveCommPolicy);$('rsSave').addEventListener('click',saveResults);
     waitFor('_auth').then(a=>{if(a)a.onChange(onAuthUser);else showLogin('login','', 'Não foi possível carregar o login. Recarregue a página.')})}
   init();
 })();
