@@ -169,6 +169,16 @@
     .refl-grid{grid-template-columns:repeat(2,1fr);margin-top:14px}.refl{padding:16px}.refl h5{margin:12px 0 4px;font-size:8px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.refl p{margin:0;font-size:10px;line-height:1.6;white-space:pre-wrap}.refl.missing{background:#FFFCF2;border-color:#F5D789}
     .role-pill{display:inline-flex;padding:4px 8px;border-radius:999px;font-size:8px;font-weight:900;background:var(--soft);color:var(--royal)}.role-pill.master{background:var(--deep);color:#fff}.role-pill.inativo{background:#F2F2F2;color:#7A7A7A}
     .list-editor{grid-template-columns:repeat(3,1fr)}
+    .nav-fill{position:relative;margin:2px 0 14px;padding:10px 8px 9px;border-radius:16px;background:linear-gradient(135deg,rgba(0,240,250,.2),rgba(0,240,250,.06));border:1px solid rgba(0,240,250,.6);box-shadow:0 0 0 3px rgba(0,240,250,.07)}
+    .nav-fill-label{display:flex;align-items:center;gap:7px;padding:0 6px 7px;font-size:9px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--pool)}
+    .nav-fill-pen{display:grid;place-items:center;width:18px;height:18px;border-radius:6px;background:var(--pool);color:var(--deep);font-size:10px;letter-spacing:0}
+    .nav-fill .nav{gap:4px}
+    .nav-item.fill{color:#fff;font-weight:900;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08)}
+    .nav-item.fill:hover{background:rgba(0,240,250,.18)}
+    .nav-item.fill.active{background:var(--pool);color:var(--deep);border-color:var(--pool)}
+    .nav-item.fill.active .nav-count{background:var(--deep);color:var(--pool)}
+    .nav-fill-note{padding:6px 6px 0;font-size:8px;line-height:1.4;color:rgba(255,255,255,.65);font-weight:700}
+    .fill-pill{display:inline-flex;align-items:center;gap:5px;margin-bottom:6px;padding:4px 9px;border-radius:999px;background:#D9FDFF;color:#006A73;border:1px solid #7FF4FA;font-size:9px;font-weight:900;letter-spacing:.02em}
     .link-banner{margin-top:16px;padding:12px 16px;border-radius:14px;background:var(--soft);color:var(--deep);font-size:10px;font-weight:700;line-height:1.5}.link-banner .link-btn{margin-left:6px}
     td.warn strong{color:#A97600}td.risk strong{color:var(--red)}
     .impl-wrap{max-height:70vh;overflow:auto}.impl-table{min-width:max-content;border-collapse:separate;border-spacing:0}
@@ -228,6 +238,14 @@
     <div class="brand"><div class="brand-word">zig</div><div><div class="brand-dot"></div><div class="brand-meta">Outbound SQ3</div></div></div>
     <div class="nav-label">Performance</div>
     <div class="user-box" id="userBox"></div>
+    <div class="nav-fill">
+      <div class="nav-fill-label"><span class="nav-fill-pen">✎</span>Preencha aqui</div>
+      <nav class="nav">
+        <button class="nav-item fill" data-view="deals"><span class="nav-icon">⌂</span>Minhas negociações<span class="nav-count" id="navDealsCount"></span></button>
+        <button class="nav-item fill" data-view="routine"><span class="nav-icon">☀</span>Minha rotina e semana</button>
+      </nav>
+      <div class="nav-fill-note">Atualize todo dia: casas que marcou e sua rotina</div>
+    </div>
     <nav class="nav">
       <button class="nav-item" data-view="overview"><span class="nav-icon">◐</span>Resumo executivo</button>
       <button class="nav-item active" data-view="funnel"><span class="nav-icon">⌁</span>1. Funil comercial</button>
@@ -239,12 +257,10 @@
       <button class="nav-item" data-view="backlog"><span class="nav-icon">▤</span>6. Backlog próximo mês</button>
       <button class="nav-item" data-view="history"><span class="nav-icon">↺</span>Histórico</button>
     </nav>
-    <div class="nav-label">Executivo</div>
+    <div class="nav-label">Meu painel</div>
     <nav class="nav">
       <button class="nav-item" data-view="results"><span class="nav-icon">▦</span>Meus resultados</button>
-      <button class="nav-item" data-view="routine"><span class="nav-icon">☀</span>Minha rotina e semana</button>
       <button class="nav-item" data-view="commission"><span class="nav-icon">$</span>Minha comissão</button>
-      <button class="nav-item" data-view="deals"><span class="nav-icon">⌂</span>Minhas negociações<span class="nav-count" id="navDealsCount"></span></button>
     </nav>
     <div class="nav-label">Gestão</div>
     <nav class="nav">
@@ -397,7 +413,7 @@
       </section>
       <section class="view" id="routine">
         <div class="data-banner" data-banner></div>
-        <div class="section-head" style="margin-top:0"><div><h2>Rotina diária</h2><p>Só 6 números por dia. As reuniões agendadas entram sozinhas, a partir das casas que você cadastra.</p></div><button class="primary-btn" id="rtSave">Salvar rotina do dia</button></div>
+        <div class="section-head" style="margin-top:0"><div><span class="fill-pill">✎ Você preenche esta aba</span><h2>Rotina diária</h2><p>Só 6 números por dia. As reuniões agendadas entram sozinhas, a partir das casas que você cadastra.</p></div><button class="primary-btn" id="rtSave">Salvar rotina do dia</button></div>
         <article class="card form-card">
           <div class="form-grid">
             <div class="field"><label for="rtExec">Executivo</label><select id="rtExec"></select></div>
@@ -425,7 +441,7 @@
 
       <section class="view" id="deals">
         <div class="data-banner" data-banner></div>
-        <div class="section-head" style="margin-top:0"><div><h2>Casas em negociação</h2><p>Cada casa com origem do lead, canal e horário que geraram a reunião, segmento, etapa e próxima ação.</p></div><button class="primary-btn" id="dlNew">+ Nova casa</button></div>
+        <div class="section-head" style="margin-top:0"><div><span class="fill-pill">✎ Você preenche esta aba</span><h2>Casas em negociação</h2><p>Cada casa com origem do lead, canal e horário que geraram a reunião, segmento, etapa e próxima ação.</p></div><button class="primary-btn" id="dlNew">+ Nova casa</button></div>
         <div class="card filter-bar">
           <div class="field"><label for="dlExec">Executivo</label><select id="dlExec"></select></div>
           <div class="field"><label for="dlStage">Etapa</label><select id="dlStage"></select></div>
